@@ -1,5 +1,5 @@
 // Raudhatul Ummah: simpanan luar talian. Tukar VERSI setiap kali index.html dikemas kini.
-const VERSI = 'ru-ecaf062f18';
+const VERSI = 'ru-4f6d09fcbe';
 const ASAS = ['./', 'index.html', 'manifest.webmanifest', 'ikon-192.png'];
 const LUAR = ['https://cdn.jsdelivr.net/npm/three@0.149.0/', 'https://fonts.googleapis.com/', 'https://fonts.gstatic.com/'];
 self.addEventListener('install', e => e.waitUntil(caches.open(VERSI).then(c => c.addAll(ASAS)).then(() => self.skipWaiting())));
