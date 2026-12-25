@@ -202,6 +202,17 @@ footer .w{justify-items:center;text-align:center;gap:18px;padding-block:30px}foo
 @media(min-width:760px){.sets{grid-auto-flow:dense}.set[open]{grid-column:1/-1}.set ul{grid-template-columns:repeat(auto-fill,minmax(290px,1fr));padding:14px 14px 6px}.set>.b{margin:8px 14px 16px}}
 .lang option{color:var(--ink);background:#fff}
 
+/* ruang pembimbing */
+.mkep{background:var(--brand);color:#fff}.mkep .w{display:grid;gap:8px;justify-items:start;padding-block:clamp(22px,3.4vw,40px)}.mkep h1{font-size:clamp(28px,4vw,42px);overflow-wrap:anywhere}.mkep p{font-size:17px}.mkep .tag{background:#ffffff26;color:#fff}
+.jbs{display:grid;gap:12px;grid-template-columns:repeat(2,1fr)}@media(min-width:760px){.jbs{grid-template-columns:repeat(4,1fr)}}
+.jb{display:grid;gap:2px;align-content:start;padding:16px;border-radius:22px;background:var(--soft);color:var(--ink);text-decoration:none;font-size:15px;line-height:1.3}.jb .ic{width:26px;height:26px;color:var(--brand)}.jb b{font:700 36px/1.1 var(--head);color:var(--brand)}.jb b.kc2{font-size:21px;line-height:40px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}a.jb:hover{box-shadow:inset 0 0 0 2px var(--brand)}
+.kps{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))}.kp{display:flex;gap:14px;align-items:center;padding:14px 16px;border:2px solid var(--line);border-radius:22px;color:var(--ink);text-decoration:none}.kp:hover{border-color:var(--brand)}.kp>.st{flex:1}.kp b{font:700 19px/1.2 var(--head);overflow-wrap:anywhere}.kp small{color:var(--ink2);font-size:14px}.kp>.ic{width:20px;height:20px}
+.muka{flex:none;width:52px;height:52px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font:700 24px/1 var(--head)}
+.tg{display:inline-flex;gap:5px;align-items:center;font:700 13px/1.2 var(--body);padding:5px 10px;border-radius:99px;background:#fff0c9;color:#5c3b00}.tg.m{background:#ffe1e8;color:#8e1637}
+.sr{list-style:none;margin:0;padding:0;display:grid}.sr li{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:44px;border-bottom:1px solid var(--line)}.sr a{font-weight:700;padding:8px 0}
+.cipta{border:2px solid var(--gold);background:#fff8e3}.jemput{padding-top:18px}.jemput a{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:22px;background:#fff0c9;color:var(--ink);text-decoration:none}.jemput span{flex:1;display:grid;line-height:1.3}.jemput a>.ic:first-child{width:32px;height:32px}.jemput small{font-size:14px}
+.jemput.pemb a{background:var(--soft)}.jemput b{font:700 19px/1.25 var(--head);overflow-wrap:anywhere}
+
 </style>
 </head>
 <body>
@@ -277,7 +288,6 @@ const TEKS = {
   "b_soalan": ["Soalan agama", "Question about Islam", "宗教问题", "மார்க்கக் கேள்வி"],
   "b_tempah": ["Tempahan sesi bimbingan", "Book a guidance session", "预约辅导", "வழிகாட்டல் அமர்வுப் பதிவு"],
   "b_pemb": ["Pembimbing", "Mentor", "辅导员", "வழிகாட்டி"],
-  "b_biar": ["Biar pentadbir pilih", "Let the administrator choose", "由管理员选择", "நிர்வாகி தேர்ந்தெடுக்கட்டும்"],
   "b_tarikh": ["Tarikh dan masa cadangan", "Preferred date and time", "建议日期和时间", "விரும்பும் தேதியும் நேரமும்"],
   "b_tajuk": ["Tajuk", "Subject", "标题", "தலைப்பு"],
   "b_teks": ["Soalan atau keterangan", "Question or details", "问题或说明", "கேள்வி அல்லது விவரம்"],
@@ -335,7 +345,6 @@ const TEKS = {
   "a_profil": ["Profil", "Profile", "个人资料", "சுயவிவரம்"],
   "a_bahasa": ["Bahasa pilihan", "Preferred language", "首选语言", "விருப்ப மொழி"],
   "a_kat": ["Kategori pembelajaran", "Learning category", "学习类别", "கற்றல் பிரிவு"],
-  "a_katP": ["Bidang dan bahasa bimbingan", "Field and languages of guidance", "辅导领域和语言", "வழிகாட்டும் துறையும் மொழிகளும்"],
   "a_simpan": ["Simpan profil", "Save profile", "保存资料", "சுயவிவரத்தைச் சேமி"],
   "a_simpanOk": ["Profil disimpan.", "Profile saved.", "资料已保存。", "சுயவிவரம் சேமிக்கப்பட்டது."],
   "a_peranti": ["Peranti lain", "Other devices", "其他设备", "பிற சாதனங்கள்"],
@@ -398,9 +407,9 @@ const TEKS = {
   "j_padam": ["Padam catatan ini?", "Delete this entry?", "删除这条记录？", "இந்தக் குறிப்பை நீக்கவா?"],
   "v_tajuk": ["Privasi dan keselamatan", "Privacy and safety", "隐私与安全", "தனியுரிமையும் பாதுகாப்பும்"],
   "v1": ["Apa yang kami simpan", "What we store", "我们保存什么", "நாங்கள் சேமிப்பவை"],
-  "v1_": ["Jika anda hanya belajar dan bermain, kemajuan disimpan pada peranti anda sahaja. Apabila anda menghantar soalan atau mengaktifkan AI, kami menyimpan nama paparan, bahasa pilihan, kemajuan dan pertanyaan anda dalam pangkalan data pentadbir. Kami tidak meminta e-mel atau kata laluan.", "If you only learn and play, your progress is stored on your device only. When you send a question or turn on AI, we store your display name, preferred language, progress and questions in the administrator’s database. We do not ask for an e-mail or password.", "如果您只是学习和玩游戏，进度只保存在您的设备上。当您提问或启用 AI 时，我们会在管理员的数据库中保存您的显示名称、首选语言、进度和问题。我们不要求电子邮件或密码。", "நீங்கள் கற்பதும் விளையாடுவதும் மட்டுமெனில், முன்னேற்றம் உங்கள் சாதனத்தில் மட்டுமே சேமிக்கப்படும். கேள்வி அனுப்பும்போதோ AI ஐ இயக்கும்போதோ, உங்கள் காட்சிப் பெயர், விருப்ப மொழி, முன்னேற்றம், கேள்விகளை நிர்வாகியின் தரவுத்தளத்தில் சேமிக்கிறோம். மின்னஞ்சலோ கடவுச்சொல்லோ கேட்பதில்லை."],
+  "v1_": ["Jika anda hanya belajar dan bermain, kemajuan disimpan pada peranti anda sahaja. Apabila anda mengisi nama, menghantar soalan atau mengaktifkan AI, kami menyimpan nama paparan, bahasa pilihan, kemajuan dan pertanyaan anda dalam pangkalan data pentadbir. Kami tidak meminta e-mel atau kata laluan.", "If you only learn and play, your progress is stored on your device only. When you enter your name, send a question or turn on AI, we store your display name, preferred language, progress and questions in the administrator’s database. We do not ask for an e-mail or password.", "如果您只是学习和玩游戏，进度只保存在您的设备上。当您填写姓名、提问或启用 AI 时，我们会在管理员的数据库中保存您的显示名称、首选语言、进度和问题。我们不要求电子邮件或密码。", "நீங்கள் கற்பதும் விளையாடுவதும் மட்டுமெனில், முன்னேற்றம் உங்கள் சாதனத்தில் மட்டுமே சேமிக்கப்படும். பெயரை நிரப்பும்போதோ கேள்வி அனுப்பும்போதோ AI ஐ இயக்கும்போதோ, உங்கள் காட்சிப் பெயர், விருப்ப மொழி, முன்னேற்றம், கேள்விகளை நிர்வாகியின் தரவுத்தளத்தில் சேமிக்கிறோம். மின்னஞ்சலோ கடவுச்சொல்லோ கேட்பதில்லை."],
   "v2": ["Siapa yang boleh melihatnya", "Who can see it", "谁可以看到", "யார் பார்க்கலாம்"],
-  "v2_": ["Pentadbir, dan pembimbing yang ditugaskan kepada anda. Pengguna lain tidak melihat apa-apa tentang anda.", "The administrator, and the mentor assigned to you. Other users see nothing about you.", "管理员以及分配给您的辅导员。其他用户看不到您的任何信息。", "நிர்வாகியும் உங்களுக்கு நியமிக்கப்பட்ட வழிகாட்டியும். பிற பயனர்கள் உங்களைப் பற்றி எதையும் பார்க்க முடியாது."],
+  "v2_": ["Pentadbir, dan pembimbing yang dipautkan kepada anda. Pembimbing boleh melihat nama, bahasa, kemajuan pembelajaran dan soalan anda. Anda boleh menukar pembimbing di halaman Profil. Pengguna lain tidak melihat apa-apa tentang anda.", "The administrator, and the mentor linked to you. Your mentor can see your name, language, learning progress and questions. You can change your mentor on the Profile page. Other users see nothing about you.", "管理员以及与您关联的辅导员。辅导员可以看到您的姓名、语言、学习进度和问题。您可以在个人资料页面更换辅导员。其他用户看不到您的任何信息。", "நிர்வாகியும் உங்களுடன் இணைக்கப்பட்ட வழிகாட்டியும். வழிகாட்டி உங்கள் பெயர், மொழி, கற்றல் முன்னேற்றம், கேள்விகளைப் பார்க்கலாம். சுயவிவரப் பக்கத்தில் வழிகாட்டியை மாற்றலாம். பிற பயனர்கள் உங்களைப் பற்றி எதையும் பார்க்க முடியாது."],
   "v3": ["Peranti yang dikongsi", "Shared devices", "共用设备", "பகிரப்படும் சாதனங்கள்"],
   "v3_": ["Kerana tiada kata laluan, sesiapa yang menggunakan peranti ini boleh melihat soalan dan jawapan anda. Padam profil anda selepas menggunakan peranti orang lain.", "Because there is no password, anyone using this device can see your questions and answers. Delete your profile after using someone else’s device.", "由于没有密码，任何使用此设备的人都能看到您的问题和回答。使用他人的设备后，请删除您的资料。", "கடவுச்சொல் இல்லாததால், இந்தச் சாதனத்தைப் பயன்படுத்தும் எவரும் உங்கள் கேள்விகளையும் பதில்களையும் பார்க்கலாம். பிறர் சாதனத்தைப் பயன்படுத்திய பின் உங்கள் சுயவிவரத்தை நீக்குங்கள்."],
   "v4": ["Jurnal refleksi", "Reflection journal", "反思日记", "சிந்தனை நாட்குறிப்பு"],
@@ -461,7 +470,7 @@ const TEKS = {
   "nv5": ["Menu bawah", "Bottom menu", "底部菜单", "கீழ்ப் பட்டியல்"],
   "z_ringkas": ["Huraian ringkas", "Short description", "简短说明", "சுருக்க விளக்கம்"],
   "bahasa1": ["Bahasa", "Language", "语言", "மொழி"],
-  "u119": ["Hanya orang yang menghantar soalan atau mengaktifkan AI disenaraikan. Tugaskan peserta kepada pembimbing di sini.", "Only people who have sent a question or turned on AI are listed. Assign them to mentors here.", "只列出提过问题或启用 AI 的人。请在此为他们分配辅导员。", "கேள்வி அனுப்பியவர்களோ AI ஐ இயக்கியவர்களோ மட்டுமே பட்டியலில் உள்ளனர். அவர்களுக்கு வழிகாட்டிகளை இங்கே நியமியுங்கள்."],
+  "u119": ["Hanya orang yang sudah mengisi nama disenaraikan. Setiap peserta dipautkan kepada pembimbing secara automatik; anda boleh menukarnya di sini.", "Only people who have entered their name are listed. Each person is linked to a mentor automatically; you can change it here.", "只列出已填写姓名的人。系统会自动为每位学员关联辅导员；您可以在此更改。", "பெயரை நிரப்பியவர்கள் மட்டுமே பட்டியலில் உள்ளனர். ஒவ்வொருவரும் தானாக ஒரு வழிகாட்டியுடன் இணைக்கப்படுவர்; இங்கே மாற்றலாம்."],
   "u39": ["Bahan bacaan akan muncul di sini setelah pentadbir menambahnya bersama sumber dan kebenaran penggunaan.", "Reading material will appear here once the administrator adds it with its source and permission to use it.", "管理员添加附有来源和使用许可的阅读资料后，将显示在这里。", "நிர்வாகி ஆதாரத்துடனும் பயன்பாட்டு அனுமதியுடனும் சேர்த்த பின் வாசிப்புப் பொருட்கள் இங்கே தோன்றும்."],
   "u131": ["Pilih bahasa dan bahan, isi teks, kemudian simpan. Medan kosong akan dipaparkan dalam Bahasa Melayu.", "Choose a language and an item, fill in the text, then save. Empty fields are shown in Malay.", "选择语言和内容，填写文字后保存。空白栏将以马来文显示。", "மொழியையும் உருப்படியையும் தேர்ந்து, உரையை நிரப்பிச் சேமியுங்கள். காலியான புலங்கள் மலாய் மொழியில் காட்டப்படும்."],
   "u38": ["Video akan muncul di sini setelah pentadbir menambah pautan YouTube atau Google Drive.", "Videos will appear here once the administrator adds YouTube or Google Drive links.", "管理员添加 YouTube 或 Google Drive 链接后，视频将显示在这里。", "நிர்வாகி YouTube அல்லது Google Drive இணைப்புகளைச் சேர்த்த பின் காணொளிகள் இங்கே தோன்றும்."],
@@ -537,7 +546,6 @@ const TEKS = {
   "u96": ["Jawapan disimpan.", "Answer saved.", "回答已保存。", "பதில் சேமிக்கப்பட்டது."],
   "u106": ["pertanyaan baharu", "new questions", "新问题", "புதிய கேள்விகள்"],
   "u115": ["Tambah pembimbing", "Add a mentor", "添加辅导员", "வழிகாட்டியைச் சேர்"],
-  "u117": ["Bidang dan bahasa", "Field and languages", "领域和语言", "துறையும் மொழிகளும்"],
   "u135": ["Simpan terjemahan", "Save translations", "保存翻译", "மொழிபெயர்ப்புகளைச் சேமி"],
   "u162": ["Pautan (https://)", "Link (https://)", "链接 (https://)", "இணைப்பு (https://)"],
   "u7": ["Simpan kegemaran", "Save to favourites", "收藏", "விருப்பத்தில் சேமி"],
@@ -699,6 +707,62 @@ const TEKS = {
   "x_s8": ["Tanya dan bimbingan", "Questions and guidance", "提问与辅导", "கேள்வியும் வழிகாட்டலும்"],
   "x_s8_": ["Tanya pembimbing atau Sahabat Raudhah.", "Ask a mentor or Sahabat Raudhah.", "向辅导员或 Sahabat Raudhah 提问。", "வழிகாட்டியிடம் அல்லது Sahabat Raudhah இடம் கேளுங்கள்."],
   "x_semua": ["Buka bahagian ini", "Open this section", "打开此部分", "இந்தப் பகுதியைத் திற"],
+  "m_ruang": ["Ruang pembimbing", "Mentor space", "辅导员专区", "வழிகாட்டி பகுதி"],
+  "m_salam": ["Assalamualaikum, {0}", "Assalamualaikum, {0}", "Assalamualaikum，{0}", "அஸ்ஸலாமு அலைக்கும், {0}"],
+  "m_utama": ["Utama", "Home", "首页", "முகப்பு"],
+  "m_utama_": ["Lihat siapa yang memerlukan anda hari ini.", "See who needs you today.", "看看今天谁需要您。", "இன்று யாருக்கு உங்கள் உதவி தேவை எனப் பாருங்கள்."],
+  "m_peserta": ["Peserta saya", "My mentees", "我的学员", "என் பங்கேற்பாளர்கள்"],
+  "m_peserta_": ["Sentuh nama untuk melihat prestasi dan soalannya.", "Tap a name to see progress and questions.", "点击姓名查看进度和问题。", "முன்னேற்றத்தையும் கேள்விகளையும் காண பெயரைத் தொடுங்கள்."],
+  "m_soalan_": ["Soalan dan tempahan daripada peserta anda.", "Questions and bookings from your mentees.", "学员的提问和预约。", "உங்கள் பங்கேற்பாளர்களின் கேள்விகளும் பதிவுகளும்."],
+  "m_tunggu": ["Belum dijawab", "Unanswered", "待回答", "பதிலளிக்காதவை"],
+  "m_sesi": ["Sesi akan datang", "Upcoming sessions", "即将进行的辅导", "வரவிருக்கும் அமர்வுகள்"],
+  "m_perhati": ["Perlu perhatian", "Need attention", "需要关注", "கவனம் தேவை"],
+  "m_jawabDulu": ["Soalan menunggu jawapan", "Questions waiting for an answer", "等待回答的问题", "பதிலுக்காகக் காத்திருக்கும் கேள்விகள்"],
+  "m_tiadaTunggu": ["Tiada soalan yang menunggu. Alhamdulillah.", "No questions waiting. Alhamdulillah.", "没有待回答的问题。感赞真主。", "காத்திருக்கும் கேள்விகள் இல்லை. அல்ஹம்துலில்லாஹ்."],
+  "m_tiadaP": ["Peserta akan muncul di sini apabila mereka mengisi nama dan dipautkan kepada anda.", "Mentees will appear here once they enter their name and are linked to you.", "学员填写姓名并与您关联后会显示在这里。", "பங்கேற்பாளர்கள் பெயரை நிரப்பி உங்களுடன் இணைக்கப்பட்டதும் இங்கே தோன்றுவர்."],
+  "m_tiadaJumpa": ["Peserta ini tidak dipautkan kepada anda", "This person is not linked to you", "此人未与您关联", "இவர் உங்களுடன் இணைக்கப்படவில்லை"],
+  "m_semua": ["Lihat semua", "See all", "查看全部", "அனைத்தையும் பார்"],
+  "m_tab": ["Peserta", "Mentees", "学员", "மாணவர்"],
+  "m_cari": ["Cari nama peserta", "Search by name", "按姓名搜索", "பெயரால் தேடு"],
+  "m_nSoal": ["{0} belum dijawab", "{0} unanswered", "{0} 个待回答", "பதிலளிக்காதவை: {0}"],
+  "m_nLemah": ["{0} topik perlu bantuan", "Topics needing help: {0}", "{0} 个主题需要帮助", "உதவி தேவைப்படும் தலைப்புகள்: {0}"],
+  "m_diam": ["Lama tidak aktif", "Inactive for a while", "久未活动", "நீண்ட நாள் செயலற்றவர்"],
+  "m_hariIni": ["Aktif hari ini", "Active today", "今天活跃", "இன்று செயலில்"],
+  "m_hari": ["{0} hari lalu", "{0} days ago", "{0} 天前", "{0} நாட்களுக்கு முன்"],
+  "m_blmMula": ["Belum bermula", "Not started", "尚未开始", "இன்னும் தொடங்கவில்லை"],
+  "m_akhir": ["terakhir aktif", "last active", "最近活动", "கடைசியாகச் செயலில்"],
+  "m_kuiz": ["kuiz dijawab penuh", "quizzes fully correct", "次测验全对", "முழுமையாகச் சரியான வினாடி வினா"],
+  "m_prestasi": ["Prestasi mengikut bahagian", "Progress by section", "各部分进度", "பகுதி வாரியாக முன்னேற்றம்"],
+  "m_istilah": ["Istilah dikenali", "Terms learned", "已认识的词语", "அறிந்த சொற்கள்"],
+  "m_lemah": ["Topik yang perlu bantuan", "Topics that need help", "需要帮助的主题", "உதவி தேவைப்படும் தலைப்புகள்"],
+  "m_lemah0": ["Peserta belum menandakan apa-apa topik sebagai sukar.", "No topics marked as difficult yet.", "学员尚未将任何主题标为困难。", "கடினம் எனக் குறிக்கப்பட்ட தலைப்புகள் இல்லை."],
+  "m_baru": ["Baru diselesaikan", "Recently completed", "最近完成", "சமீபத்தில் முடித்தவை"],
+  "m_baru0": ["Belum ada topik yang diselesaikan.", "No topics completed yet.", "还没有完成的主题。", "இன்னும் தலைப்புகள் முடிக்கப்படவில்லை."],
+  "p_saya": ["Pembimbing saya", "My mentor", "我的辅导员", "என் வழிகாட்டி"],
+  "p_auto": ["Pilih secara automatik", "Choose automatically", "自动选择", "தானாகத் தேர்ந்தெடு"],
+  "p_lihat": ["Pembimbing boleh melihat nama, kemajuan dan soalan anda.", "Your mentor can see your name, progress and questions.", "辅导员可以看到您的姓名、进度和问题。", "வழிகாட்டி உங்கள் பெயர், முன்னேற்றம், கேள்விகளைப் பார்க்கலாம்."],
+  "p_kenal": ["Siapa nama anda?", "What is your name?", "您叫什么名字？", "உங்கள் பெயர் என்ன?"],
+  "p_kenal_": ["Isi nama untuk mendapat pembimbing sendiri. Kemajuan anda sekarang tidak akan hilang.", "Enter your name to get your own mentor. Your current progress will be kept.", "填写姓名即可获得自己的辅导员。您目前的进度会保留。", "பெயரை நிரப்பி உங்களுக்கான வழிகாட்டியைப் பெறுங்கள். தற்போதைய முன்னேற்றம் அப்படியே இருக்கும்."],
+  "p_cipta": ["Simpan nama saya", "Save my name", "保存我的姓名", "என் பெயரைச் சேமி"],
+  "p_ok": ["Selamat datang, {0}.", "Welcome, {0}.", "欢迎，{0}。", "நல்வரவு, {0}."],
+  "p_tanya": ["Tanya pembimbing", "Ask my mentor", "向辅导员提问", "வழிகாட்டியிடம் கேள்"],
+  "p_pilih": ["Belum dipautkan. Pilih pembimbing dalam borang profil di bawah.", "Not linked yet. Choose a mentor in the profile form below.", "尚未关联。请在下方的资料表中选择辅导员。", "இன்னும் இணைக்கப்படவில்லை. கீழேயுள்ள படிவத்தில் வழிகாட்டியைத் தேர்ந்தெடுங்கள்."],
+  "p_belum": ["Belum ada pembimbing. Pentadbir akan memautkan anda apabila pembimbing tersedia.", "There are no mentors yet. The administrator will link you when one is available.", "目前还没有辅导员。有辅导员后，管理员会为您关联。", "இன்னும் வழிகாட்டிகள் இல்லை. கிடைத்ததும் நிர்வாகி உங்களை இணைப்பார்."],
+  "p_jemput": ["Isi nama dan dapatkan pembimbing", "Enter your name and get a mentor", "填写姓名，获得辅导员", "பெயரை நிரப்பி வழிகாட்டியைப் பெறுங்கள்"],
+  "p_jemput_": ["Tiada kata laluan atau e-mel.", "No password or e-mail.", "无需密码或电子邮件。", "கடவுச்சொல்லோ மின்னஞ்சலோ தேவையில்லை."],
+  "p_nTiada": ["{0} peserta belum ada pembimbing", "Mentees without a mentor: {0}", "{0} 名学员没有辅导员", "வழிகாட்டி இல்லாதவர்கள்: {0}"],
+  "p_agih": ["Pautkan secara automatik", "Link automatically", "自动关联", "தானாக இணை"],
+  "p_agihOk": ["{0} peserta dipautkan.", "Mentees linked: {0}.", "已关联 {0} 名学员。", "இணைக்கப்பட்டவர்கள்: {0}."],
+  "p_e1": ["Tambah pembimbing dahulu.", "Add a mentor first.", "请先添加辅导员。", "முதலில் வழிகாட்டியைச் சேர்க்கவும்."],
+  "p_log": ["agih pembimbing", "mentors assigned", "分配辅导员", "வழிகாட்டிகள் ஒதுக்கப்பட்டனர்"],
+  "a_katP": ["Tugas saya", "My role", "我的职责", "என் பணி"],
+  "u117": ["Tugas", "Role", "职责", "பணி"],
+  "q_profil": ["Profil pembimbing", "Mentor profile", "辅导员资料", "வழிகாட்டி சுயவிவரம்"],
+  "q_profil_": ["Nama dan tugas anda dipaparkan kepada mualaf dan pelawat.", "Your name and role are shown to new Muslims and visitors.", "您的姓名和职责会显示给新穆斯林和访客。", "உங்கள் பெயரும் பணியும் புதிய முஸ்லிம்களுக்கும் பார்வையாளர்களுக்கும் காட்டப்படும்."],
+  "q_contoh": ["Contoh: Guru fardu ain, Bahasa Melayu dan Inggeris", "Example: Teacher of Islamic basics, Malay and English", "例如：伊斯兰基础课老师，马来语和英语", "எ.கா.: அடிப்படை மார்க்க ஆசிரியர், மலாய் மற்றும் ஆங்கிலம்"],
+  "q_papar": ["Yang dilihat oleh mualaf", "What new Muslims see", "新穆斯林看到的内容", "புதிய முஸ்லிம்கள் பார்ப்பது"],
+  "q_isi": ["Isi tugas anda", "Add your role", "填写您的职责", "உங்கள் பணியை நிரப்புங்கள்"],
+  "q_isiB": ["Isi sekarang", "Add now", "现在填写", "இப்போது நிரப்பு"],
   tiadaTerj: ['', 'This content is not translated yet, so it is shown in Malay.', '此内容尚未翻译，暂以马来文显示。', 'இந்த உள்ளடக்கம் இன்னும் மொழிபெயர்க்கப்படவில்லை; மலாய் மொழியில் காட்டப்படுகிறது.']
 };
 const t = k => { const o = S.terj[S.lang]?.['ui.' + k]; if (o) return o; const i = URUT.indexOf(S.lang); return TEKS[k]?.[i < 0 ? 0 : i] ?? TEKS[k]?.[0] ?? k; };
@@ -1298,11 +1362,12 @@ const ENJIN = {
 
 /* ================= BINGKAI ================= */
 const NAV = [['utama', '#utama', 'house'], ['belajar', '#belajar', 'book-open'], ['main', '#main', 'gamepad-2'], ['video', '#video', 'circle-play'], ['buku', '#buku', 'library'], ['bimbingan', '#bimbingan', 'users-round']];
+const NAVP = [['m_utama', '#mentor', 'house'], ['m_tab', '#mentor-peserta', 'users-round'], ['u88', '#mentor-soalan', 'circle-help'], ['belajar', '#belajar', 'book-open']]; // menu pembimbing
 function bingkai() {
-  const n = bilNotis(), j = jawapanBaharu().length, tanda = x => x ? new Html(`data-n="${x > 9 ? '9+' : x}"`) : '', [r] = laluan(), kini = { topik: 'belajar', animasi: 'video', permainan: 'main', '': 'utama' }[r] || r;
-  const p = (k, u, i, ikon) => h`<a href="${u}" ${tanda(k === 'akaun' ? n : k === 'bimbingan' ? j : 0)} ${kini === k ? new Html('aria-current="page"') : ''}>${ikon ? ic(i) : ''}<span>${t(k)}</span></a>`;
-  $('#nav').innerHTML = h`${NAV.map(n => p(...n))}`;
-  $('#tab').innerHTML = h`${NAV.slice(0, 3).map(n => p(...n, true))}${p('akaun', '#akaun', 'circle-user', true)}<button data-a="menu">${ic('menu')}<span>${t('menu')}</span></button>`;
+  const n = ialahPembimbing() ? 0 : bilNotis(), j = jawapanBaharu().length, tanda = x => x ? new Html(`data-n="${x > 9 ? '9+' : x}"`) : '', [r, rx] = laluan(), pb = ialahPembimbing(), kini = r === 'mentor' ? (rx === 'soalan' ? 'u88' : rx ? 'm_tab' : 'm_utama') : { topik: 'belajar', animasi: 'video', permainan: 'main', '': 'utama' }[r] || r;
+  const p = (k, u, i, ikon) => h`<a href="${u}" ${tanda(k === 'akaun' ? n : k === 'bimbingan' ? j : k === 'u88' ? S.notis.baharu : 0)} ${kini === k ? new Html('aria-current="page"') : ''}>${ikon ? ic(i) : ''}<span>${t(k)}</span></a>`;
+  $('#nav').innerHTML = h`${(pb ? NAVP : NAV).map(n => p(...n))}`;
+  $('#tab').innerHTML = h`${(pb ? NAVP : NAV.slice(0, 3)).map(n => p(...n, true))}${p('akaun', '#akaun', 'circle-user', true)}${pb ? '' : h`<button data-a="menu">${ic('menu')}<span>${t('menu')}</span></button>`}`;
   const a = $('.top a[href="#akaun"]'); a.setAttribute('aria-label', t('akaun') + (n ? ', ' + tf('k_baharu', n) : '')); if (n) a.dataset.n = n > 9 ? '9+' : n; else delete a.dataset.n;
   $$('[data-t]').forEach(e => { e.textContent = t(e.dataset.t); }); $$('[data-tl]').forEach(e => e.setAttribute('aria-label', t(e.dataset.tl)));
   $('#lang').value = S.lang; document.documentElement.lang = { zh: 'zh-Hans', ta: 'ta', en: 'en' }[S.lang] || 'ms';
@@ -1310,6 +1375,7 @@ function bingkai() {
 const laluan = () => { const m = /^#([a-z]*)(?:-(.+))?$/.exec(location.hash) || []; return [m[1] || '', m[2] || '']; };
 let kunciLama = '';
 function lukis(kekal) {
+  if (ialahPembimbing() && ['', 'utama'].includes(laluan()[0])) return void (location.hash = '#mentor'); // pembimbing mempunyai laman utama sendiri
   const [r, x] = laluan(), v = $('#v'), f = LAMAN[r] || LAMAN.utama;
   diamkan(); hentiMain(); if (tayang && !(kekal && r === 'animasi' && x === tayang.id && $('#skrin'))) tutupTayang();
   if (kekal && tayang) return bingkai();
@@ -1341,6 +1407,7 @@ const LAMAN = {
     <section class="jalan"><div class="w"><div><big>${mata(S.maju)}</big> ${t('mata')}<p>${tahap(mata(S.maju))}</p></div>
       <div class="st" style="gap:9px"><b>${siap} / ${semua.length} ${t('siap')}</b>${palang(semua.length ? siap / semua.length : 0)}${n ? h`<p>${t('seterusnya')}: ${c(n, 'tajuk')}</p>` : ''}</div>
       <a class="b g" href="#akaun" aria-label="${t('akaun')}"><span>${t('akaun')}</span>${ic('arrow-right')}</a></div></section>
+    ${S.u?.peranan === 'Mualaf' && pembimbingSaya() ? h`<section class="jemput pemb"><div class="w"><a href="#akaun">${muka(pembimbingSaya().nama)}<span><small>${t('p_saya')}</small><b>${pembimbingSaya().nama}</b><small>${pembimbingSaya().bidang || t('b_bidang')}</small></span>${ic('arrow-right')}</a></div></section>` : ''}${S.u ? '' : h`<section class="jemput"><div class="w"><a href="#akaun">${ic('circle-user')}<span><b>${t('p_jemput')}</b><small>${t('p_jemput_')}</small></span>${ic('arrow-right')}</a></div></section>`}
     <section class="sec"><div class="w"><h2>${t('x_bahagian')}</h2>${memuat()}${senaraiSet(SET)}</div></section>`;
   },
 
@@ -1395,10 +1462,10 @@ const LAMAN = {
     return h`${kepala('bimbingan', t('bimbingan'), t('b_intro'))}
     <section class="sec" style="--c:${MODUL.bimbingan.c}"><div class="w"><div class="dua" style="gap:36px;align-items:start"><div class="st"><h2>${t('b_borang')}</h2>
     <form data-f="hantar"><label class="f">${t('b_jenis')}<select id="qJenis" name="jenis" data-a2="jenisSoal"><option value="soalan">${t('b_soalan')}</option><option value="tempahan">${t('b_tempah')}</option></select></label>
-      <label class="f">${t('b_pemb')}<select id="qPemb" name="pembimbing"><option value="">${t('b_biar')}</option>${p.map(x => h`<option value="${x.id}" ${S.u?.pembimbing === x.id ? new Html('selected') : ''}>${x.nama}</option>`)}</select></label>
+      <label class="f">${t('b_pemb')}<select id="qPemb" name="pembimbing">${pembimbingSaya() ? '' : h`<option value="">${t('p_auto')}</option>`}${p.map(x => h`<option value="${x.id}" ${S.u?.pembimbing === x.id ? new Html('selected') : ''}>${x.nama}</option>`)}</select></label>
       <label class="f" id="qT" hidden>${t('b_tarikh')}<input id="qTarikh" name="tarikh" type="datetime-local"></label>
       <label class="f">${t('b_tajuk')}<input id="qTajuk" name="tajuk" required maxlength="120"></label><label class="f">${t('b_teks')}<textarea id="qTeks" name="teks" required maxlength="3000"></textarea></label>${medanMula()}<button class="b">${ic('send')}${t('b_hantar')}</button></form></div>
-    <div class="st"><h2>${t('b_senarai')}</h2>${p.length ? p.map(x => h`<div class="kotak"><h3>${x.nama}</h3><p>${x.bidang || t('b_bidang')}</p></div>`) : kosong('users-round', t('b_tiada'), t('b_tiada2'))}
+    <div class="st"><h2>${t('b_senarai')}</h2>${p.length ? [...p].sort((a, b) => (b.id === S.u?.pembimbing) - (a.id === S.u?.pembimbing)).map(x => kadNama(x, x.id === S.u?.pembimbing)) : kosong('users-round', t('b_tiada'), t('b_tiada2'))}
     <h2>${t('b_kelas')}</h2>${senarai('info').length ? senarai('info').map(x => h`<div class="kotak"><h3>${c(x, 'tajuk')}</h3>${baris(c(x, 'nota')).map(y => h`<p>${y}</p>`)}${urlOk(x.url) ? h`<a href="${x.url}" target="_blank" rel="noopener noreferrer">${t('b_lanjut')}</a>` : ''}</div>`) : kosong('calendar', t('b_kelas0'), t('b_kelas1'))}</div></div>
     ${S.u ? h`<div class="st" style="margin-top:44px"><h2>${t('b_saya')}</h2><div id="qs"><p>${t('memuat')}</p></div></div>` : ''}</div></section>`;
   },
@@ -1416,15 +1483,14 @@ const LAMAN = {
   akaun() {
     const m = S.maju, n = seterusnya(), f = m.fav.map(cariId).filter(Boolean), p = mata(m), sm = topikUtama();
     return h`${kepala('', S.u ? S.u.nama : t('a_maju'), S.u ? `${t('r_' + S.u.peranan)} · ${BAHASA[S.lang]}` : t('a_tiada'), h`<div class="row">${S.u ? h`${S.u.peranan === 'Pentadbir' ? h`<a class="b" href="#admin">${ic('settings')}${t('a_panel')}</a>` : ''}${S.u.peranan !== 'Mualaf' ? h`<a class="b" href="#mentor">${ic('users-round')}${t('a_peserta')}</a>` : ''}${S.u.peranan !== 'Mualaf' ? h`<button class="b p" data-a="keluar">${t('a_tamat')}</button>` : ''}` : ''}</div>`)}
-    <section class="sec"><div class="w st" style="gap:44px"><div class="ang"><div><big>${p}</big>${t('mata')}</div><div><big style="font-size:34px;line-height:46px">${tahap(p)}</big>${t('a_tahap')}</div><div><big>${Math.round(nisbah(sm.map(x => x), x => m.done[x.id]) * 100)}%</big>${t('a_akademi')}</div><div><big>${Object.keys(m.done).length}</big>${t('siap')}</div></div>
+    <section class="sec"><div class="w st" style="gap:44px">${S.u ? '' : kadCipta()}${S.u?.peranan === 'Mualaf' ? kadPemb() : ''}${ialahPembimbing() ? '' : h`<div class="ang"><div><big>${p}</big>${t('mata')}</div><div><big style="font-size:34px;line-height:46px">${tahap(p)}</big>${t('a_tahap')}</div><div><big>${Math.round(nisbah(sm.map(x => x), x => m.done[x.id]) * 100)}%</big>${t('a_akademi')}</div><div><big>${Object.keys(m.done).length}</big>${t('siap')}</div></div>`}
     ${S.notis.baharu ? h`<div class="kotak row sp"><h3>${tf('a_blm', S.notis.baharu)}</h3><a class="b" href="${S.u?.peranan === 'Pentadbir' ? '#admin-pertanyaan' : '#mentor'}">${t('a_jwb')}</a></div>` : ''}${jawapanBaharu().length ? h`<div class="kotak row sp"><h3>${tf('a_baharu', jawapanBaharu().length)}</h3><a class="b" href="#bimbingan">${t('a_lihat')}</a></div>` : ''}
-    ${n ? h`<div class="kotak row sp"><div><p>${t('a_cadang')}</p><h3>${c(n, 'tajuk')}</h3></div><a class="b" href="#topik-${n.id}">${t('sambung')}</a></div>` : ''}
+    ${ialahPembimbing() ? '' : h`${n ? h`<div class="kotak row sp"><div><p>${t('a_cadang')}</p><h3>${c(n, 'tajuk')}</h3></div><a class="b" href="#topik-${n.id}">${t('sambung')}</a></div>` : ''}
     <div class="st"><h2>${t('a_lencana')}</h2><div class="lenc">${lencana().map(x => h`<div class="${x[3] ? 'ada' : ''}">${ic(x[0])}${x[1]}${x[3] ? '' : h`<br><small>${x[2]}</small>`}</div>`)}</div></div>
-    <div class="st"><h2>${t('a_simpanan')}</h2>${f.length ? h`<div class="kad">${f.map(o => h`<a class="k" href="${o.jenis === 'topik' ? '#topik-' + o.id : '#' + o.jenis}"><h3>${c(o, 'tajuk')}</h3><p>${c(o, 'ringkas')}</p></a>`)}</div>` : h`<p>${t('a_simpan0')}</p>`}</div>
-    ${S.u ? h`<div class="dua" style="gap:36px;align-items:start"><form data-f="profil"><h2>${t('a_profil')}</h2><label class="f">${t('f_nama')}<input id="pNama" name="nama" value="${S.u.nama}" required maxlength="80"></label><label class="f">${t('a_bahasa')}<select id="pBahasa" name="bahasa">${Object.entries(BAHASA).map(([k, v]) => h`<option value="${k}" ${k === S.u.bahasa ? new Html('selected') : ''}>${v}</option>`)}</select></label><label class="f">${t(S.u.peranan === 'Pembimbing' ? 'a_katP' : 'a_kat')}<input id="pKat" name="kategori" value="${S.u.kategori}" maxlength="120"></label><button class="b">${t('a_simpan')}</button></form>
-      <div class="st"><h2>${t('a_peranti')}</h2><p>${t('a_peranti2')}</p><button class="b" data-a="pautanPeranti">${t('a_cipta')}</button>${S.u.peranan !== 'Pentadbir' ? h`<button class="b p" data-a="padamAkaun">${t('a_padam')}</button>` : ''}</div></div>` : h`<p><a href="#kunci">${t('a_kod')}</a></p>`}</div></section>`;
+    <div class="st"><h2>${t('a_simpanan')}</h2>${f.length ? h`<div class="kad">${f.map(o => h`<a class="k" href="${o.jenis === 'topik' ? '#topik-' + o.id : '#' + o.jenis}"><h3>${c(o, 'tajuk')}</h3><p>${c(o, 'ringkas')}</p></a>`)}</div>` : h`<p>${t('a_simpan0')}</p>`}</div>`}
+    ${S.u ? h`<div class="dua" style="gap:36px;align-items:start"><form data-f="profil"><h2>${t(ialahPembimbing() ? 'q_profil' : 'a_profil')}</h2>${ialahPembimbing() ? h`<p>${t('q_profil_')}</p>` : ''}<label class="f">${t('f_nama')}<input id="pNama" name="nama" value="${S.u.nama}" required maxlength="80"></label>${S.u.peranan === 'Mualaf' ? pilihPemb('pPemb', S.u.pembimbing) : ''}<label class="f">${t('a_bahasa')}<select id="pBahasa" name="bahasa">${Object.entries(BAHASA).map(([k, v]) => h`<option value="${k}" ${k === S.u.bahasa ? new Html('selected') : ''}>${v}</option>`)}</select></label><label class="f">${t(ialahPembimbing() ? 'a_katP' : 'a_kat')}<input id="pKat" name="kategori" value="${S.u.kategori}" maxlength="120" ${ialahPembimbing() ? new Html('required') : ''}>${ialahPembimbing() ? h`<small>${t('q_contoh')}</small>` : ''}</label><button class="b">${t('a_simpan')}</button></form>
+      <div class="st">${ialahPembimbing() ? h`<h2>${t('q_papar')}</h2>${kadNama({ nama: S.u.nama, bidang: S.u.kategori })}` : ''}<h2>${t('a_peranti')}</h2><p>${t('a_peranti2')}</p><button class="b" data-a="pautanPeranti">${t('a_cipta')}</button>${S.u.peranan !== 'Pentadbir' ? h`<button class="b p" data-a="padamAkaun">${t('a_padam')}</button>` : ''}</div></div>` : h`<p><a href="#kunci">${t('a_kod')}</a></p>`}</div></section>`;
   },
-  mentor() { if (!S.u || S.u.peranan === 'Mualaf') return borangKunci(''); return h`${kepala('bimbingan', t('a_peserta'), t('u80'))}<section class="sec"><div class="w st" id="mt"><p>${t('u1')}</p></div></section>`; },
   admin(x) { if (S.u?.peranan !== 'Pentadbir') return borangKunci(''); return h`${kepala('', t('a_panel'), '', h`<div class="cip">${TABADMIN().map(([k, n]) => h`<button data-a="pergi" data-v="#admin-${k}" aria-pressed="${(x || 'ringkasan') === k}">${n}</button>`)}</div>`)}<section class="sec"><div class="w st" id="ad"><p>${t('u1')}</p></div></section>`; },
   privasi: () => h`${kepala('', t('v_tajuk'))}<section class="sec"><div class="w"><article class="nota teks" style="gap:16px">${[1, 2, 3, 4, 5, 6].map(i => h`<h2>${t('v' + i)}</h2><p>${t('v' + i + '_')}</p>`)}</article></div></section>`
 };
@@ -1446,28 +1512,20 @@ const LEPAS = {
   topik(id) { const o = cariId(id), b = $('#kzb'); if (o && b) kuiz(b, baris(c(o, 'kuiz')).map(uraiSoal), { siap(n, j) { if (n === j) { catat('kuiz', id); catat('done', id); pesta(); } } }); },
   permainan(id) { const g = cariId(id); if (g) mulaMain(g); },
   bimbingan() { if (S.u) isi('#qs', api('pertanyaanSaya'), q => { const b = q.filter(x => x.jawapan).map(x => x.id + ':' + x.kemas), l = simpan.get(kunciLihat(), []); S.notis.jawapan = b; simpan.set(kunciLihat(), b); bingkai(); return q.length ? h`<div class="st">${q.map(x => kadSoal(x.jawapan && !l.includes(x.id + ':' + x.kemas) ? { ...x, status: 'jawapan baharu' } : x))}</div>` : h`<p>${t('b_kosong')}</p>`; }); },
-  mentor() { if ($('#mt')) muatMentor(); }, admin(x) { if ($('#ad')) muatAdmin(x || 'ringkasan'); }, sahabat() { if (S.sembang.length > 1) $('#ch').lastElementChild?.scrollIntoView({ block: 'center' }); }
+  admin(x) { if ($('#ad')) muatAdmin(x || 'ringkasan'); }, sahabat() { if (S.sembang.length > 1) $('#ch').lastElementChild?.scrollIntoView({ block: 'center' }); }
 };
 const teksJika = (a, k) => { const i = a + String(k).replace(/ /g, '_'); return TEKS[i] ? t(i) : k; };
-const kadSoal = (q, alat) => h`<div class="kotak st" style="gap:8px"><div class="row sp"><h3>${tp(q.tajuk)}</h3><span class="tag ${q.jawapan && q.jenis !== 'ai' ? 'ok' : ''}">${teksJika('s_', q.status)}</span></div><small>${teksJika('l_', q.jenis)} · ${tkhMasa(q.dicipta)}${q.tarikh ? ' · ' + tf('b_cadang', tkhMasa(q.tarikh)) : ''}${typeof alat === 'function' ? ` · ${tp(q.namaPengguna)}${q.namaPembimbing ? ` → ${q.namaPembimbing}` : ''}` : ''}</small>${q.teks ? h`<p style="white-space:pre-line">${q.teks}</p>` : ''}${q.jawapan ? h`<p style="white-space:pre-line;background:#fff;border-radius:14px;padding:12px 15px"><b>${t(q.jenis === 'ai' ? 'b_ai' : 'b_jawapan')}:</b> ${q.jawapan}</p>` : ''}${typeof alat === 'function' ? alat(q) : ''}</div>`;
+const kadSoal = (q, alat) => h`<div class="kotak st" style="gap:8px"><div class="row sp"><h3>${tp(q.tajuk)}</h3><span class="tag ${q.jawapan && q.jenis !== 'ai' ? 'ok' : ''}">${teksJika('s_', q.status)}</span></div><small>${teksJika('l_', q.jenis)} · ${tkhMasa(q.dicipta)}${q.tarikh ? ' · ' + tf('b_cadang', tkhMasa(q.tarikh)) : ''}${typeof alat === 'function' ? ` · ${tp(q.namaPengguna)}${q.namaPembimbing && q.pembimbing !== S.u.id ? ` → ${q.namaPembimbing}` : ''}` : ''}</small>${q.teks ? h`<p style="white-space:pre-line">${q.teks}</p>` : ''}${q.jawapan ? h`<p style="white-space:pre-line;background:#fff;border-radius:14px;padding:12px 15px"><b>${t(q.jenis === 'ai' ? 'b_ai' : 'b_jawapan')}:</b> ${q.jawapan}</p>` : ''}${typeof alat === 'function' ? alat(q) : ''}</div>`;
 async function isi(sel, janji, f) { const e = $(sel); if (!e) return; try { const d = await janji; if (e.isConnected) e.innerHTML = f(d); return d; } catch (x) { if (e.isConnected) e.innerHTML = kosong('wifi-off', t('gagalMuat'), x.message, h`<button class="b s" data-a="ulang">${t('cubaLagi')}</button>`); } }
 
 /* ================= PEMBIMBING & PENTADBIR ================= */
-async function muatMentor() {
-  let p; const e = $('#mt');
-  try { p = await Promise.all([api('peserta'), api('pertanyaanPeserta')]); } catch (x) { e.innerHTML = kosong('wifi-off', t('u3'), x.message); return; }
-  if (!e.isConnected) return;
-  const nm = i => { const o = cariId(i); return o && c(o, 'tajuk'); };
-  e.innerHTML = h`<h2>${t('u81')}</h2>${p[0].length ? h`<div class="kad">${p[0].map(x => { const m = jadiMaju(x.kemajuan), n = Object.keys(m.done).filter(nm), pl = Object.keys(m.faham).filter(i => m.faham[i] < 3 && nm(i)); return h`<div class="k"><h3>${x.nama}</h3><p>${BAHASA[x.bahasa] || x.bahasa}${x.kategori ? ' · ' + x.kategori : ''}</p>${palang(nisbah(topikUtama(), y => m.done[y.id]), 1)}<p>${n.length} ${t('siap')} · ${mata(m)} ${t('mata')} · ${tahap(mata(m))}</p>${pl.length ? h`<p><b>${t('u84')}</b> ${pl.map(nm).join(', ')}</p>` : ''}<button class="b s p" data-a="cadang" data-v="${x.id}">${t('u85')}</button></div>`; })}</div>` : kosong('users-round', t('u82'), t('u83'))}
-  <h2 style="margin-top:24px">${t('u88')}</h2>${p[1].filter(q => q.jenis !== 'ai').length ? p[1].filter(q => q.jenis !== 'ai').map(q => kadSoal(q, alatJawab)) : h`<p>${t('u89')}</p>`}`;
-}
 const alatJawab = q => q.jenis === 'cadangan' ? '' : h`<div class="row"><button class="b s" data-a="jawab" data-v="${q.id}">${q.jawapan ? t('u90') : t('u91')}</button></div>`;
 const TABADMIN = () => [['ringkasan', t('u100')], ['kandungan', t('u101')], ['pengguna', t('u102')], ['pertanyaan', t('u88')], ['terjemahan', t('u103')], ['log', t('u104')]];
 async function muatAdmin(x) {
   const pil = (a, v) => a.map(([k, n]) => h`<option value="${k}" ${k === v ? new Html('selected') : ''}>${n}</option>`);
   if (x === 'ringkasan') isi('#ad', api('statistik'), s => { const tpk = Object.entries(s.topik).filter(([i]) => cariId(i)).sort((a, b) => b[1] - a[1]).slice(0, 8), mx = tpk[0]?.[1] || 1, br = (o, n) => h`<div class="st" style="gap:9px"><h3>${n}</h3>${Object.entries(o).map(([k, v]) => h`<div><div class="row sp"><span>${BAHASA[k] || tp(k)}</span><b>${v}</b></div>${palang(v / Math.max(...Object.values(o)), 1)}</div>`)}${Object.keys(o).length ? '' : h`<p>${t('u113')}</p>`}</div>`;
     return h`<div class="ang"><div><big>${s.pengguna}</big>${t('u105')}</div><div><big>${s.pertanyaan.baharu || 0}</big>${t('u106')}</div><div><big>${s.kandungan}</big>${t('u107')}</div><div><big>${s.status.draf || 0}</big>${t('u108')}</div></div><div class="dua" style="gap:40px;margin-top:20px">${br(s.peranan, t('u109'))}${br(s.bahasa, t('u110'))}${br(s.status, t('u111'))}<div class="st" style="gap:9px"><h3>${t('u112')}</h3>${tpk.length ? tpk.map(([i, v]) => h`<div><div class="row sp"><span>${c(cariId(i), 'tajuk')}</span><b>${v}</b></div>${palang(v / mx, 1)}</div>`) : h`<p>${t('u113')}</p>`}</div></div>`; });
-  if (x === 'pengguna') { const d = await isi('#ad', api('pengguna'), u => { const pm = [['', t('u114')], ...u.filter(y => y.peranan === 'Pembimbing').map(y => [y.id, y.nama])]; return h`<h2>${t('u115')}</h2><form data-f="tambahPembimbing" class="dua"><label class="f">${t('u116')}<input id="tpN" name="nama" required maxlength="80"></label><label class="f">${t('u117')}<input id="tpB" name="kategori" maxlength="120"></label><button class="b s" style="justify-self:start">${t('u118')}</button></form><h2>${t('u102')}</h2><p>${t('u119')}</p><div class="sc"><table><thead><tr><th>${t('u116')}</th><th>${t('u109')}</th><th>${t('b_pemb')}</th><th>${t('u120')}</th></tr></thead><tbody>${u.map(y => h`<tr data-id="${y.id}"><td><b>${y.nama}</b><br><small>${tkh(y.dicipta)} · ${BAHASA[y.bahasa] || ''}</small></td>${y.id === S.u.id ? h`<td colspan="3">${tp(y.peranan)} ${t('z_anda')}</td>` : h`<td><select data-a2="kemasPengguna" name="peranan" aria-label="${tf('z_perP', y.nama)}">${pil(['Mualaf', 'Pembimbing', 'Pentadbir'].map(z => [z, t('r_' + z)]), y.peranan)}</select></td><td><select data-a2="kemasPengguna" name="pembimbing" aria-label="${tf('z_perB', y.nama)}">${pil(pm, y.pembimbing)}</select></td><td><select data-a2="kemasPengguna" name="aktif" aria-label="${tf('z_perA', y.nama)}">${pil([['ya', t('u121')], ['tidak', t('u122')]], y.aktif ? 'ya' : 'tidak')}</select>${y.peranan !== 'Mualaf' && y.aktif ? h`<button class="b s p" style="margin-top:8px" data-a="pautanPetugas" data-v="${y.id}">${t('u123')}</button>` : ''}</td>`}</tr>`)}</tbody></table></div>`; }); S.a.pengguna = d; }
+  if (x === 'pengguna') { const d = await isi('#ad', api('pengguna'), u => { const pm = [['', t('u114')], ...u.filter(y => y.peranan === 'Pembimbing').map(y => [y.id, y.nama])]; return h`<h2>${t('u115')}</h2><form data-f="tambahPembimbing" class="dua"><label class="f">${t('u116')}<input id="tpN" name="nama" required maxlength="80"></label><label class="f">${t('u117')}<input id="tpB" name="kategori" maxlength="120"></label><button class="b s" style="justify-self:start">${t('u118')}</button></form><h2>${t('u102')}</h2><p>${t('u119')}</p>${(n => n ? h`<div class="kotak row sp"><h3>${tf('p_nTiada', n)}</h3><button class="b s" data-a="agih">${t('p_agih')}</button></div>` : '')(u.filter(y => y.peranan === 'Mualaf' && y.aktif && !u.some(z => z.id === y.pembimbing && z.peranan === 'Pembimbing' && z.aktif)).length)}<div class="sc"><table><thead><tr><th>${t('u116')}</th><th>${t('u109')}</th><th>${t('b_pemb')}</th><th>${t('u120')}</th></tr></thead><tbody>${u.map(y => h`<tr data-id="${y.id}"><td><b>${y.nama}</b><br><small>${tkh(y.dicipta)} · ${BAHASA[y.bahasa] || ''}</small></td>${y.id === S.u.id ? h`<td colspan="3">${tp(y.peranan)} ${t('z_anda')}</td>` : h`<td><select data-a2="kemasPengguna" name="peranan" aria-label="${tf('z_perP', y.nama)}">${pil(['Mualaf', 'Pembimbing', 'Pentadbir'].map(z => [z, t('r_' + z)]), y.peranan)}</select></td><td><select data-a2="kemasPengguna" name="pembimbing" aria-label="${tf('z_perB', y.nama)}">${pil(pm, y.pembimbing)}</select></td><td><select data-a2="kemasPengguna" name="aktif" aria-label="${tf('z_perA', y.nama)}">${pil([['ya', t('u121')], ['tidak', t('u122')]], y.aktif ? 'ya' : 'tidak')}</select>${y.peranan !== 'Mualaf' && y.aktif ? h`<button class="b s p" style="margin-top:8px" data-a="pautanPetugas" data-v="${y.id}">${t('u123')}</button>` : ''}</td>`}</tr>`)}</tbody></table></div>`; }); S.a.pengguna = d; }
   if (x === 'kandungan') { const d = await isi('#ad', api('semuaKandungan'), d => h`<div class="row sp"><h2>${t('u101')}</h2><button class="b s" data-a="sunting" data-v="">${ic('plus')}${t('u125')}</button></div><label class="f">${t('cari')}<input id="cariKandungan" type="search" data-cari="#ad tbody tr" placeholder="${t('u128')}"></label><div class="sc"><table><thead><tr><th>${t('b_tajuk')}</th><th>${t('b_jenis')}</th><th>${t('u129')}</th><th></th></tr></thead><tbody>${d.kandungan.map(o => h`<tr data-q="${[o.tajuk, c(o, 'tajuk'), o.jenis, tp(o.jenis), o.kumpulan, o.status, tp(o.status), t(o.terbit ? 'z_terbit' : 'z_sembunyi')].join(' ').toLowerCase()}"><td><b>${c(o, 'tajuk')}</b></td><td>${tp(o.jenis)}${o.jenis === 'topik' ? h`<br><small>${t(o.kumpulan)}</small>` : ''}</td><td>${tp(o.status)}${o.terbit ? '' : h`<br><small>${t('z_sembunyi')}</small>`}</td><td><button class="b s p" data-a="sunting" data-v="${o.id}">${t('u127')}</button></td></tr>`)}</tbody></table></div>`); S.a.k = d?.kandungan; }
   if (x === 'pertanyaan') { let d; try { d = await Promise.all([api('pertanyaanPeserta'), api('pengguna')]); } catch (e) { return void isi('#ad', Promise.reject(e)); } const pm = d[1].filter(y => y.peranan === 'Pembimbing'); isi('#ad', Promise.resolve(d[0]), q => h`<h2>${t('u130')}</h2>${q.length ? q.map(y => kadSoal(y, z => h`<div class="row">${z.jenis === 'ai' ? h`<button class="b s" data-a="jawab" data-v="${z.id}">${t('u97')}</button>` : alatJawab(z)}${['soalan', 'tempahan'].includes(z.jenis) && pm.length ? h`<select data-a2="tugaskan" data-id="${z.id}" aria-label="${t('u98')}" style="width:auto">${pil([['', t('u98')], ...pm.map(m => [m.id, m.nama])], z.pembimbing)}</select>` : ''}</div>`)) : h`<p>${t('u89')}</p>`}`); S.a.q = d[0]; }
   if (x === 'terjemahan') { const d = await isi('#ad', api('semuaKandungan'), d => h`<h2>${t('u103')}</h2><p>${t('u131')}</p><form data-f="cariTerj" class="dua"><label class="f">${t('bahasa1')}<select id="tB" name="b">${pil(Object.entries(BAHASA).slice(1), S.a.tb)}</select></label><label class="f">${t('u132')}<select id="tK" name="k">${pil([['ui', t('u133')], ...d.kandungan.filter(o => o.jenis !== 'istilah').map(o => [o.id, `${tp(o.jenis)}: ${c(o, 'tajuk')}`])], S.a.tk)}</select></label><button class="b s" style="justify-self:start">${t('u134')}</button></form><div id="tj"></div>`); if (d) { S.a.k = d.kandungan; S.a.t = d.terjemahan; } }
@@ -1563,7 +1621,7 @@ const A = {
   async pautanPetugas(e, v) { paparPautan(await api('pautanPetugas', { id: v }), t('u123')); },
   async salin(e) { const i = $('#pautan'); i.select(); try { await navigator.clipboard.writeText(i.value); } catch { document.execCommand('copy'); } toast(t('k_disalin')); },
   cadang(e, v) { buka(h`${kepDialog(t('u86'))}<form data-f="cadang"><input type="hidden" name="pengguna" value="${v}"><label class="f">${t('l_cadangan')}<textarea id="cT" name="teks" required maxlength="2000"></textarea></label><button class="b">${t('b_hantar')}</button></form>`); },
-  jawab(e, v) { const q = S.a.q?.find(x => x.id === v), ai = q?.jenis === 'ai'; buka(h`${kepDialog(ai ? t('u92') : t('u93'))}<form data-f="jawab"><input type="hidden" name="id" value="${v}"><input type="hidden" name="status" value="${ai ? 'disahkan' : 'dijawab'}"><label class="f">${t('b_jawapan')}<textarea id="jT" name="jawapan" required maxlength="4000" style="min-height:190px">${q?.jawapan || ''}</textarea></label><button class="b">${ai ? t('u94') : t('u95')}</button></form>`); },
+  jawab(e, v) { const q = S.a.q?.find(x => x.id === v), ai = q?.jenis === 'ai'; buka(h`${kepDialog(ai ? t('u92') : t('u93'))}<form data-f="jawab"><input type="hidden" name="id" value="${v}"><input type="hidden" name="status" value="${ai ? 'disahkan' : 'dijawab'}">${q ? h`<div class="kotak"><b>${tp(q.tajuk)}</b><p style="white-space:pre-line">${q.teks}</p></div>` : ''}<label class="f">${t('b_jawapan')}<textarea id="jT" name="jawapan" required maxlength="4000" style="min-height:190px">${q?.jawapan || ''}</textarea></label><button class="b">${ai ? t('u94') : t('u95')}</button></form>`); },
   sunting: (e, v) => sunting(v ? S.a.k.find(x => x.id === v) : {}),
   async padamKandungan(e, v) { const d = e.closest('dialog'); if (await pasti(t('u149'), t('padam'))) { await api('padamKandungan', { id: v }); d.close(); await muat(); lukis(true); toast(t('u150')); } }
 };
@@ -1571,11 +1629,11 @@ const F = { // borang: (data, form)
   async mula(d) { await mulaProfil(d); lukis(true); toast(t('u17')); },
   async kunci(d) { setSesi(await api('guna', { kod: kodDari(d.kod) })); await selepasMasuk(tf('k_ok', S.u.nama)); semakNotis(); },
   async tambahPembimbing(d) { const r = await api('tambahPembimbing', d); await muat(true); await muatAdmin('pengguna'); paparPautan(r, tf('z_untuk', d.nama)); },
-  async profil(d) { S.u = await api('profil', d); tukarBahasa(S.u.bahasa); toast(t('a_simpanOk')); },
+  async profil(d) { S.u = await api('profil', d); simpan.set('u', S.u); if (ialahPembimbing()) await muat(true); bingkai(); tukarBahasa(S.u.bahasa); toast(t('a_simpanOk')); },
   async hantar(d, f) { if (!S.u) await mulaProfil(d); await api('hantar', d); catat('done', 'tanya'); f.reset(); lukis(true); pesta(.5); toast(t('b_ok')); },
   async lapor(d, f) { await api('lapor', d); f.closest('dialog').close(); toast(t('u52')); },
   async cadang(d, f) { await api('cadang', d); f.closest('dialog').close(); toast(t('u87')); },
-  async jawab(d, f) { await api('jawab', d); f.closest('dialog').close(); lukis(true); toast(t('u96')); semakNotis(); },
+  async jawab(d, f) { await api('jawab', d); const q = S.a.q?.find(x => x.id === d.id); if (q) Object.assign(q, { jawapan: d.jawapan, status: d.status }); f.closest('dialog').close(); lukis(true); toast(t('u96')); semakNotis(); },
   jurnal(d) { const j = simpan.get(kunciJurnal(), []); j.unshift({ m: Date.now(), t: d.teks }); simpan.set(kunciJurnal(), j.slice(0, 300)); const y = scrollY; lukis(true); scrollTo(0, y); nada(660, 784); toast(t('j_ok')); },
   async tanya(d) { await tanya(d.soalan); },
   async simpanKandungan(d, f) { await api('simpanKandungan', { ...d, terbit: f.terbit.checked }); f.closest('dialog').close(); await muat(); lukis(true); toast(t('u151')); },
@@ -1592,7 +1650,7 @@ const UBAH = { // perubahan pada <select>
   async kemasPengguna(e) { const r = e.closest('tr'), v = n => $(`[name=${n}]`, r).value; await api('kemasPengguna', { id: r.dataset.id, peranan: v('peranan'), pembimbing: v('pembimbing'), aktif: v('aktif') === 'ya' }); toast(t('u124')); if (e.name === 'peranan') { await muat(true); muatAdmin('pengguna'); } },
   async tugaskan(e) { if (e.value) { await api('tugaskan', { id: e.dataset.id, pembimbing: e.value }); toast(t('u99')); } }
 };
-const mulaProfil = async d => { setSesi(await api('mula', { nama: d.nama, bahasa: S.lang, setuju: d.setuju === 'on' })); bingkai(); };
+const mulaProfil = async d => { setSesi(await api('mula', { nama: d.nama, bahasa: S.lang, setuju: d.setuju === 'on', pembimbing: d.pembimbing })); bingkai(); };
 const kodDari = s => (/kunci-([\w-]+)/.exec(s) || [])[1] || String(s).trim(); // terima pautan penuh atau kod sahaja
 function paparPautan(r, tajuk) {
   const asas = window.google?.script?.run ? r.url : location.href.split('#')[0], tempoh = r.minit < 60 ? tf('k_minit', r.minit) : tf('k_jam', r.minit / 60);
@@ -1601,6 +1659,81 @@ function paparPautan(r, tajuk) {
 async function selepasMasuk(m) { bingkai(); location.hash = S.u.peranan === 'Pentadbir' ? '#admin' : S.u.peranan === 'Pembimbing' ? '#mentor' : '#utama'; toast(m); }
 function tukarBahasa(v) { S.lang = v; simpan.set('lang', v); $$('dialog[open]').forEach(d => d.close()); lukis(true); }
 
+
+/* ================= RUANG PEMBIMBING ================= */
+const ialahPembimbing = () => S.u?.peranan === 'Pembimbing';
+const KUMP_PRESTASI = [['akidah', 'x_s1'], ['ibadah', 'x_s2'], ['tasawuf', 'x_s3'], ['orangasli', 'orangasli'], ['sokongan', 'sokongan']];
+const HARI = 864e5;
+const hariLalu = s => { const n = new Date(s).getTime(); return n ? Math.max(0, Math.floor((Date.now() - n) / HARI)) : -1; };
+const teksAktif = s => { const n = hariLalu(s); return n < 0 ? t('m_blmMula') : n === 0 ? t('m_hariIni') : tf('m_hari', n); };
+const topikAda = i => cariId(i)?.jenis === 'topik';
+/** Ringkasan prestasi seorang peserta, dikira daripada rekod kemajuannya. */
+function prestasi(x) {
+  const m = jadiMaju(x.kemajuan), siap = Object.keys(m.done).filter(topikAda), lemah = Object.keys(m.faham).filter(i => m.faham[i] < 3 && topikAda(i)), diam = hariLalu(x.akhir || x.dicipta) >= 14;
+  return { m, siap, lemah, diam, mata: mata(m), nisbah: nisbah(topikUtama(), y => m.done[y.id]), soal: (S.mt?.q || []).filter(q => q.pengguna === x.id) };
+}
+const perluJawab = q => q.status === 'baharu' && (q.jenis === 'soalan' || q.jenis === 'tempahan');
+const muka = n => h`<span class="muka" aria-hidden="true">${[...String(n).trim()][0]?.toUpperCase() || '?'}</span>`;
+
+function kadPeserta(x) {
+  const p = prestasi(x), n = p.soal.filter(perluJawab).length;
+  return h`<a class="kp" href="#mentor-${x.id}" data-q="${x.nama.toLowerCase()}">${muka(x.nama)}<span class="st" style="gap:5px"><b>${x.nama}</b><small>${tahap(p.mata)} · ${teksAktif(x.akhir)}</small><span class="sb">${palang(p.nisbah, 1)}<em>${Math.round(p.nisbah * 100)}%</em></span>
+    ${n || p.lemah.length || p.diam ? h`<span class="row" style="gap:6px">${n ? h`<i class="tg m">${ic('circle-help')}${tf('m_nSoal', n)}</i>` : ''}${p.lemah.length ? h`<i class="tg">${tf('m_nLemah', p.lemah.length)}</i>` : ''}${p.diam ? h`<i class="tg">${t('m_diam')}</i>` : ''}</span>` : ''}</span>${ic('arrow-right')}</a>`;
+}
+const jubin = (n, l, u, i) => h`<a class="jb" href="${u}">${ic(i)}<b>${n}</b><span>${l}</span></a>`;
+const bahagianM = (j, isi, lagi) => h`<div class="st"><div class="row sp"><h2>${j}</h2>${lagi || ''}</div>${isi}</div>`;
+const pautLagi = u => h`<a class="b s p" href="${u}">${t('m_semua')}${ic('arrow-right')}</a>`;
+
+const MENTOR = {
+  utama({ p, q }) {
+    const tunggu = q.filter(perluJawab), sesi = q.filter(x => x.jenis === 'tempahan' && x.status !== 'ditutup' && new Date(x.tarikh) > Date.now()).sort((a, b) => a.tarikh < b.tarikh ? -1 : 1), perhati = p.filter(x => { const r = prestasi(x); return r.lemah.length || r.diam; });
+    return h`${ialahPembimbing() && !S.u.kategori ? h`<div class="kotak row sp cipta"><div><h3>${t('q_isi')}</h3><p>${t('q_profil_')}</p></div><a class="b s" href="#akaun">${t('q_isiB')}</a></div>` : ''}<div class="jbs">${jubin(p.length, t('m_peserta'), '#mentor-peserta', 'users-round')}${jubin(tunggu.length, t('m_tunggu'), '#mentor-soalan', 'circle-help')}${jubin(sesi.length, t('m_sesi'), '#mentor-soalan', 'calendar')}${jubin(perhati.length, t('m_perhati'), '#mentor-peserta', 'heart')}</div>
+    ${bahagianM(t('m_jawabDulu'), tunggu.length ? tunggu.slice(0, 3).map(x => kadSoal(x, alatJawab)) : h`<p class="kotak">${t('m_tiadaTunggu')}</p>`, tunggu.length > 3 ? pautLagi('#mentor-soalan') : '')}
+    ${sesi.length ? bahagianM(t('m_sesi'), h`<div class="st" style="gap:10px">${sesi.slice(0, 5).map(x => h`<div class="kotak row sp"><div><h3>${x.namaPengguna}</h3><p>${x.tajuk}</p></div><b>${tkhMasa(x.tarikh)}</b></div>`)}</div>`) : ''}
+    ${bahagianM(t('m_peserta'), p.length ? h`<div class="kps">${[...perhati, ...p.filter(x => !perhati.includes(x))].slice(0, 6).map(kadPeserta)}</div>` : kosong('users-round', t('u82'), t('m_tiadaP')), p.length > 6 ? pautLagi('#mentor-peserta') : '')}`;
+  },
+  peserta({ p }) {
+    return p.length ? h`${p.length > 5 ? h`<label class="f" style="max-width:420px">${t('m_cari')}<input id="cariP" type="search" data-cari=".kp"></label>` : ''}<div class="kps">${[...p].sort((a, b) => a.nama.localeCompare(b.nama)).map(kadPeserta)}</div>` : kosong('users-round', t('u82'), t('m_tiadaP'));
+  },
+  soalan({ q }) {
+    const g = S.a.gs || 'baharu', l = q.filter(x => x.jenis !== 'ai' && (g === 'semua' || (g === 'baharu' ? perluJawab(x) : x.jenis === 'tempahan')));
+    return h`<div class="cip" role="group" aria-label="${t('u88')}">${[['baharu', 'm_tunggu'], ['tempahan', 'l_tempahan'], ['semua', 'semua']].map(([k, n]) => h`<button data-a="tapisSoal" data-v="${k}" aria-pressed="${g === k}">${t(n)}</button>`)}</div>${l.length ? l.map(x => kadSoal(x, alatJawab)) : h`<p class="kotak">${t(g === 'baharu' ? 'm_tiadaTunggu' : 'u89')}</p>`}`;
+  },
+  seorang({ p }, id) {
+    const x = p.find(y => y.id === id); if (!x) return kosong('users-round', t('m_tiadaJumpa'), t('u80'), h`<a class="b s" href="#mentor-peserta">${t('m_peserta')}</a>`);
+    const r = prestasi(x), m = r.m, baru = r.siap.sort((a, b) => m.done[b] - m.done[a]).slice(0, 5), pau = i => h`<a href="#topik-${i}">${c(cariId(i), 'tajuk')}</a>`;
+    const bar1 = (n, ids, ada) => { const s = ids.filter(ada).length; return ids.length ? h`<div><div class="row sp"><span>${n}</span><b>${s}/${ids.length}</b></div>${palang(s / ids.length, 1)}</div>` : ''; };
+    return h`<div class="row sp"><a class="b s p" href="#mentor-peserta">${ic('arrow-left')}${t('m_peserta')}</a><button class="b s" data-a="cadang" data-v="${x.id}">${ic('send')}${t('u85')}</button></div>
+    <div class="row" style="flex-wrap:nowrap">${muka(x.nama)}<div><h2 tabindex="-1">${x.nama}</h2><p>${BAHASA[x.bahasa] || x.bahasa}${x.kategori ? ' · ' + x.kategori : ''}</p></div></div>
+    <div class="jbs diam"><div class="jb">${ic('sprout')}<b class="kc2">${tahap(r.mata)}</b><span>${r.mata} ${t('mata')}</span></div><div class="jb">${ic('circle-check-big')}<b>${r.siap.length}</b><span>${t('siap')}</span></div><div class="jb">${ic('trophy')}<b>${Object.keys(m.kuiz).length}</b><span>${t('m_kuiz')}</span></div><div class="jb">${ic('clock-3')}<b class="kc2">${teksAktif(x.akhir)}</b><span>${t('m_akhir')}</span></div></div>
+    <div class="dua" style="gap:32px;align-items:start"><div class="st"><h2>${t('m_prestasi')}</h2>${KUMP_PRESTASI.map(([k, n]) => bar1(t(n), senarai('topik', k).map(o => o.id), i => m.done[i]))}${bar1(t('permainan'), senarai('permainan').map(o => o.id), i => m.best[i])}${bar1(t('m_istilah'), senarai('istilah').map(o => o.id), i => m.istilah.includes(i))}</div>
+    <div class="st"><h2>${t('m_lemah')}</h2>${r.lemah.length ? h`<ul class="sr">${r.lemah.map(i => h`<li>${pau(i)}</li>`)}</ul>` : h`<p>${t('m_lemah0')}</p>`}<h2>${t('m_baru')}</h2>${baru.length ? h`<ul class="sr">${baru.map(i => h`<li>${pau(i)}${m.done[i] > 1e12 ? h`<small>${tkh(m.done[i])}</small>` : ''}</li>`)}</ul>` : h`<p>${t('m_baru0')}</p>`}</div></div>
+    <div class="st"><h2>${t('u88')}</h2>${r.soal.length ? r.soal.map(q => kadSoal(q, alatJawab)) : h`<p>${t('u89')}</p>`}</div>`;
+  }
+};
+const lukisMentor = x => { const e = $('#mt'); if (e && S.mt) { const f = MENTOR[x || 'utama']; e.innerHTML = h`${f && x !== 'seorang' ? f(S.mt) : MENTOR.seorang(S.mt, x)}`; } };
+async function muatMentor(x) {
+  const e = $('#mt'), sama = () => e.isConnected && laluan()[0] === 'mentor' && laluan()[1] === x;
+  lukisMentor(x); // salinan terakhir dahulu, kemudian segarkan
+  try { const [p, q] = await Promise.all([api('peserta'), api('pertanyaanPeserta')]); S.mt = { p, q: q.filter(y => y.jenis !== 'ai' && y.jenis !== 'laporan') }; S.a.q = S.mt.q; if (sama() && !(document.activeElement?.id === 'cariP')) lukisMentor(x); }
+  catch (y) { if (sama() && !S.mt) e.innerHTML = kosong('wifi-off', t('u3'), y.message, h`<button class="b s" data-a="ulang">${t('cubaLagi')}</button>`); }
+}
+LAMAN.mentor = x => {
+  if (!S.u || S.u.peranan === 'Mualaf') return borangKunci('');
+  const k = { '': 'm_utama', peserta: 'm_peserta', soalan: 'u88' }[x];
+  return h`${k ? h`<header class="mkep"><div class="w"><span class="tag">${ic('users-round')}${t('m_ruang')}</span><h1 tabindex="-1">${x ? t(k) : tf('m_salam', S.u.nama)}</h1><p>${t(x === 'soalan' ? 'm_soalan_' : x ? 'm_peserta_' : 'm_utama_')}</p>${ialahPembimbing() ? '' : h`<div class="cip">${NAVP.slice(0, 3).map(([i, u]) => h`<button data-a="pergi" data-v="${u}">${t(i)}</button>`)}</div>`}</div></header>` : ''}<section class="sec"><div class="w st" id="mt" style="gap:34px"><p>${t('u1')}</p></div></section>`;
+};
+LEPAS.mentor = x => { if ($('#mt')) muatMentor(x); };
+A.tapisSoal = (e, v) => { S.a.gs = v; lukisMentor('soalan'); };
+
+/* ---- Nama peserta dan pembimbingnya ---- */
+const pembimbingSaya = () => S.pemb.find(x => x.id === S.u?.pembimbing);
+const pilihPemb = (id, v) => S.pemb.length ? h`<label class="f">${t('p_saya')}<select id="${id}" name="pembimbing">${S.pemb.some(x => x.id === v) ? '' : h`<option value="">${t('p_auto')}</option>`}${S.pemb.map(x => h`<option value="${x.id}" ${x.id === v ? new Html('selected') : ''}>${x.nama}${x.bidang ? ` (${x.bidang})` : ''}</option>`)}</select><small>${t('p_lihat')}</small></label>` : '';
+const kadCipta = () => h`<form data-f="ciptaProfil" class="kotak st cipta"><div class="row" style="flex-wrap:nowrap;align-items:flex-start"><span class="muka">${ic('circle-user')}</span><div><h2>${t('p_kenal')}</h2><p>${t('p_kenal_')}</p></div></div>${medanMula()}${pilihPemb('aPemb', '')}<button class="b">${t('p_cipta')}${ic('arrow-right')}</button></form>`;
+const kadNama = (x, saya) => h`<div class="kotak row" style="flex-wrap:nowrap">${muka(x.nama)}<div>${saya ? h`<span class="tag ok">${t('p_saya')}</span>` : ''}<h3>${x.nama}</h3><p>${x.bidang || t('b_bidang')}</p></div></div>`;
+const kadPemb = () => { const x = pembimbingSaya(); return h`<div class="kotak st"><h2>${t('p_saya')}</h2>${x ? h`<div class="row" style="flex-wrap:nowrap">${muka(x.nama)}<div><h3>${x.nama}</h3><p>${x.bidang || t('b_bidang')}</p></div></div><p>${t('p_lihat')}</p><a class="b" style="justify-self:start" href="#bimbingan">${ic('send')}${t('p_tanya')}</a>` : h`<p>${t(S.pemb.length ? 'p_pilih' : 'p_belum')}</p>`}</div>`; };
+F.ciptaProfil = async d => { await mulaProfil(d); await muat(true); lukis(true); pesta(.5); toast(tf('p_ok', S.u.nama)); };
+A.agih = async () => { const n = await api('agih'); toast(tf('p_agihOk', n)); muatAdmin('pengguna'); };
 
 /* ================= STUDIO ANIMASI: setiap topik dimainkan sebagai cerita 3D ================= */
 const GAYA = { kartun: 'Kartun', sejarah: 'Sejarah', anime: 'Anime' };
