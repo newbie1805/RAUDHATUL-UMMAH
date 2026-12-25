@@ -1,5 +1,5 @@
 // Raudhatul Ummah: simpanan luar talian. Tukar VERSI setiap kali index.html dikemas kini.
-const VERSI = 'ru-c620ed5b36';
+const VERSI = 'ru-a93e70a7c3';
 const ASAS = ['./', 'index.html', 'manifest.webmanifest', 'ikon-192.png?v=2', 'ikon-512.png?v=2'];
 const AWAL = ['https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js', 'https://fonts.googleapis.com/css2?family=Amiri&family=Baloo+2:wght@700&family=Baloo+Thambi+2:wght@700&family=Marcellus&family=Nunito+Sans:wght@400;700;800&display=swap']; // disimpan awal supaya grafik 3D dan fon ada tanpa internet
 const LUAR = ['https://cdn.jsdelivr.net/npm/three@0.149.0/', 'https://fonts.googleapis.com/', 'https://fonts.gstatic.com/'];

@@ -1075,6 +1075,23 @@ const TEKS = {
   sg_r7: ['Perkhidmatan Drive belum diaktifkan. Tampal appsscript.json yang baharu.', 'The Drive service is not on. Paste the new appsscript.json.', '尚未启用 Drive 服务。请粘贴新的 appsscript.json。', 'Drive சேவை இயக்கப்படவில்லை. புதிய appsscript.json-ஐ ஒட்டவும்.'],
   sg_r8: ['Nota terlalu panjang untuk dijana. Ringkaskan nota atau muat naik rakaman.', 'The lesson is too long to generate. Shorten it or upload a recording.', '课文过长，无法生成。请缩短课文或上传录音。', 'பாடம் மிக நீளமானது. சுருக்கவும் அல்லது பதிவைப் பதிவேற்றவும்.'],
   sg_l1: ['jana suara', 'generated audio', '生成语音', 'ஒலி உருவாக்கம்'], sg_l2: ['lulus suara AI', 'approved AI audio', '批准 AI 语音', 'AI ஒலி ஒப்புதல்'], sg_l3: ['muat naik rakaman', 'uploaded recording', '上传录音', 'பதிவு பதிவேற்றம்'], sg_l4: ['buang suara', 'removed audio', '停用语音', 'ஒலி நீக்கம்'],
+  sg_semua: ['Jana semua suara', 'Generate all audio', '生成全部语音', 'எல்லா ஒலியையும் உருவாக்கு'],
+  sg_blm: ['Suara AI, belum didengar', 'AI voice, not checked yet', 'AI 语音，尚未试听', 'AI குரல், இன்னும் கேட்கப்படவில்லை'],
+  sg_blmN: ['{0} belum didengar.', '{0} not checked yet.', '{0} 个尚未试听。', '{0} இன்னும் கேட்கப்படவில்லை.'],
+  sg_ai0: ['Suara AI, belum disemak oleh pentadbir. Tekan Dengar di atas.', 'AI voice, not yet checked by the admin. Tap Listen above.', 'AI 语音，管理员尚未检查。请按上方的“收听”。', 'AI குரல்; நிர்வாகி இன்னும் சரிபார்க்கவில்லை. மேலே உள்ள “கேள்” பொத்தானைத் தட்டவும்.'],
+  sg_sah: ['Sudah didengar, betul', 'Checked, it is correct', '已试听，正确', 'கேட்டேன், சரியாக உள்ளது'],
+  sg_sahOk: ['Suara ditandakan sudah disemak.', 'Audio marked as checked.', '语音已标记为已检查。', 'ஒலி சரிபார்க்கப்பட்டதாகக் குறிக்கப்பட்டது.'],
+  pk_: ['Pilih satu suara. Setiap topik dijana dan terus boleh didengar oleh murid, dengan label "belum disemak" sehingga anda mendengarnya. Rakaman sendiri dan bacaan Arab tidak disentuh.', 'Choose one voice. Each topic is generated and learners can hear it at once, labelled "not yet checked" until you listen to it. Your own recordings and Arabic recitations are not touched.', '选择一个声音。每个主题生成后学员即可收听，并标示“尚未检查”，直到您试听为止。您自己的录音和阿拉伯文诵读不受影响。', 'ஒரு குரலைத் தேர்வு செய்க. ஒவ்வொரு தலைப்பும் உருவாக்கப்பட்டு மாணவர்கள் உடனே கேட்கலாம்; நீங்கள் கேட்கும் வரை “சரிபார்க்கப்படவில்லை” எனக் குறிக்கப்படும். உங்கள் சொந்தப் பதிவுகளும் அரபு ஓதல்களும் மாற்றப்படாது.'],
+  pk_ganti: ['Gantikan juga topik yang menggunakan suara AI lain, supaya semuanya sama', 'Also replace topics that use another AI voice, so they all match', '同时替换使用其他 AI 声音的主题，使全部一致', 'வேறு AI குரலைப் பயன்படுத்தும் தலைப்புகளையும் மாற்றவும், அனைத்தும் ஒன்றாக இருக்க'],
+  pk_n: ['{0} topik akan dijana. Ini menggunakan kuota Gemini anda.', '{0} topics will be generated. This uses your Gemini quota.', '将生成 {0} 个主题，会使用您的 Gemini 配额。', '{0} தலைப்புகள் உருவாக்கப்படும். இது உங்கள் Gemini ஒதுக்கீட்டைப் பயன்படுத்தும்.'],
+  pk_tiada: ['Semua topik sudah menggunakan suara ini.', 'All topics already use this voice.', '所有主题都已使用此声音。', 'எல்லா தலைப்புகளும் இந்தக் குரலையே பயன்படுத்துகின்றன.'],
+  pk_mula: ['Mula jana', 'Start', '开始生成', 'தொடங்கு'], pk_henti: ['Berhenti', 'Stop', '停止', 'நிறுத்து'],
+  pk_kini: ['Sedang menjana: {0}. Biarkan tetingkap ini terbuka.', 'Generating: {0}. Keep this window open.', '正在生成：{0}。请保持此窗口打开。', 'உருவாக்கப்படுகிறது: {0}. இந்தச் சாளரத்தைத் திறந்தே வைக்கவும்.'],
+  pk_tunggu: ['Had seminit Gemini dicapai. Menyambung semula dalam {0} saat.', 'Gemini rate limit reached. Resuming in {0} seconds.', '已达 Gemini 每分钟限额，{0} 秒后继续。', 'Gemini நிமிட வரம்பு எட்டப்பட்டது. {0} வினாடிகளில் தொடரும்.'],
+  pk_siap: ['{0} daripada {1} topik siap.', '{0} of {1} topics done.', '已完成 {0} / {1} 个主题。', '{1} இல் {0} தலைப்புகள் முடிந்தன.'],
+  pk_sambung: ['Yang sudah siap kekal disimpan. Tekan Mula jana kemudian untuk menyambung bakinya.', 'Finished topics are saved. Press Start later to continue with the rest.', '已完成的已保存。稍后按“开始生成”继续其余主题。', 'முடிந்தவை சேமிக்கப்பட்டுள்ளன. மீதியைத் தொடர பின்னர் “தொடங்கு” பொத்தானை அழுத்தவும்.'],
+  pk_gagal: ['{0} topik gagal', '{0} topics failed', '{0} 个主题失败', '{0} தலைப்புகள் தோல்வியடைந்தன'],
+  sg_l5: ['jana suara pukal', 'bulk generated audio', '批量生成语音', 'மொத்த ஒலி உருவாக்கம்'],
   tiadaTerj: ['', 'This content is not translated yet, so it is shown in Malay.', '此内容尚未翻译，暂以马来文显示。', 'இந்த உள்ளடக்கம் இன்னும் மொழிபெயர்க்கப்படவில்லை; மலாய் மொழியில் காட்டப்படுகிறது.']
 };
 
@@ -1481,7 +1498,7 @@ async function muatAdmin(x) {
   if (x === 'ringkasan') isi('#ad', api('statistik'), s => { const tpk = Object.entries(s.topik).filter(([i]) => cariId(i)).sort((a, b) => b[1] - a[1]).slice(0, 8), mx = tpk[0]?.[1] || 1, br = (o, n) => h`<div class="kotak st" style="gap:9px"><h3>${n}</h3>${Object.entries(o).map(([k, v]) => h`<div><div class="row sp"><span>${BAHASA[k] || tp(k)}</span><b>${v}</b></div>${palang(v / Math.max(...Object.values(o)), 1)}</div>`)}${Object.keys(o).length ? '' : h`<p>${t('u113')}</p>`}</div>`;
     return h`<div class="jbs">${jubin(s.pengguna, t('u105'), '#admin-pengguna', 'circle-user')}${jubin(s.pertanyaan.baharu || 0, t('u106'), '#admin-pertanyaan', 'circle-help')}${jubin(s.kandungan, t('u107'), '#admin-kandungan', 'library')}${jubin(s.status.draf || 0, t('u108'), '#admin-kandungan', 'clock-3')}</div><div class="carta">${br(s.peranan, t('u109'))}${br(s.bahasa, t('u110'))}${br(s.status, t('u111'))}<div class="kotak st" style="gap:9px"><h3>${t('u112')}</h3>${tpk.length ? tpk.map(([i, v]) => h`<div><div class="row sp"><span>${c(cariId(i), 'tajuk')}</span><b>${v}</b></div>${palang(v / mx, 1)}</div>`) : h`<p>${t('u113')}</p>`}</div></div>`; });
   if (x === 'pengguna') { const d = await isi('#ad', api('pengguna'), u => { const pm = [['', t('u114')], ...u.filter(y => y.peranan === 'Pembimbing').map(y => [y.id, y.nama])]; return h`<h2>${t('u115')}</h2><form data-f="tambahPembimbing" class="dua"><label class="f">${t('u116')}<input id="tpN" name="nama" required maxlength="80"></label><label class="f">${t('u117')}<input id="tpB" name="kategori" maxlength="120"></label><button class="b s" style="justify-self:start">${t('u118')}</button></form><h2>${t('u102')}</h2><p>${t('u119')}</p>${(n => n ? h`<div class="kotak row sp"><h3>${tf('p_nTiada', n)}</h3><button class="b s" data-a="agih">${t('p_agih')}</button></div>` : '')(u.filter(y => y.peranan === 'Mualaf' && y.aktif && !u.some(z => z.id === y.pembimbing && z.peranan === 'Pembimbing' && z.aktif)).length)}<div class="sc"><table><thead><tr><th>${t('u116')}</th><th>${t('u109')}</th><th>${t('b_pemb')}</th><th>${t('u120')}</th></tr></thead><tbody>${u.map(y => h`<tr data-id="${y.id}"><td><b>${y.nama}</b><br><small>${tkh(y.dicipta)} · ${BAHASA[y.bahasa] || ''}</small></td>${y.id === S.u.id ? h`<td colspan="3">${t('r_' + y.peranan)} ${t('z_anda')}</td>` : h`<td><select data-a2="kemasPengguna" name="peranan" aria-label="${tf('z_perP', y.nama)}">${pil(['Mualaf', 'Pembimbing', 'Pentadbir'].map(z => [z, t('r_' + z)]), y.peranan)}</select></td><td><select data-a2="kemasPengguna" name="pembimbing" aria-label="${tf('z_perB', y.nama)}">${pil(pm, y.pembimbing)}</select></td><td><select data-a2="kemasPengguna" name="aktif" aria-label="${tf('z_perA', y.nama)}">${pil([['ya', t('u121')], ['tidak', t('u122')]], y.aktif ? 'ya' : 'tidak')}</select>${y.peranan !== 'Mualaf' && y.aktif ? h`<button class="b s p" style="margin-top:8px" data-a="pautanPetugas" data-v="${y.id}">${t('u123')}</button>` : ''}</td>`}</tr>`)}</tbody></table></div>`; }); S.a.pengguna = d; }
-  if (x === 'kandungan') { const d = await isi('#ad', api('semuaKandungan'), d => h`<div class="row sp"><h2>${t('u101')}</h2><button class="b s" data-a="sunting" data-v="">${ic('plus')}${t('u125')}</button></div><p>${ic('volume-2')} ${tf('sg_bil', d.kandungan.filter(o => o.jenis === 'topik' && urlOk(o.audio)).length, d.kandungan.filter(o => o.jenis === 'topik').length)}</p><label class="f">${t('cari')}<input id="cariKandungan" type="search" data-cari="#ad tbody tr" placeholder="${t('u128')}"></label><div class="sc"><table><thead><tr><th>${t('b_tajuk')}</th><th>${t('b_jenis')}</th><th>${t('u129')}</th><th></th></tr></thead><tbody>${d.kandungan.map(o => h`<tr data-q="${[o.tajuk, c(o, 'tajuk'), o.jenis, tp(o.jenis), o.kumpulan, o.status, tp(o.status), t(o.terbit ? 'z_terbit' : 'z_sembunyi')].join(' ').toLowerCase()}"><td><b>${c(o, 'tajuk')}</b></td><td>${tp(o.jenis)}${o.jenis === 'topik' ? h`<br><small>${t(o.kumpulan)}</small>` : ''}</td><td>${tp(o.status)}${o.terbit ? '' : h`<br><small>${t('z_sembunyi')}</small>`}</td><td><button class="b s p" data-a="sunting" data-v="${o.id}">${t('u127')}</button>${o.jenis === 'topik' ? h`<button class="b s p" data-a="suara" data-v="${o.id}" style="margin-top:8px">${ic(o.suara?.nota || urlOk(o.audio) ? 'check' : 'volume-2')}${t('sg_suara')}</button>` : ''}</td></tr>`)}</tbody></table></div>`); S.a.k = d?.kandungan; S.a.suara = d?.suara; }
+  if (x === 'kandungan') { const d = await isi('#ad', api('semuaKandungan'), d => h`<div class="row sp"><h2>${t('u101')}</h2><button class="b s" data-a="sunting" data-v="">${ic('plus')}${t('u125')}</button></div><div class="row sp"><p>${ic('volume-2')} ${tf('sg_bil', d.kandungan.filter(o => o.jenis === 'topik' && urlOk(o.audio)).length, d.kandungan.filter(o => o.jenis === 'topik').length)}${(n => n ? ' ' + tf('sg_blmN', n) : '')(d.kandungan.filter(o => o.suara?.nota?.semak === false).length)}</p><button class="b g s" data-a="suaraSemua">${ic('sparkles')}${t('sg_semua')}</button></div><label class="f">${t('cari')}<input id="cariKandungan" type="search" data-cari="#ad tbody tr" placeholder="${t('u128')}"></label><div class="sc"><table><thead><tr><th>${t('b_tajuk')}</th><th>${t('b_jenis')}</th><th>${t('u129')}</th><th></th></tr></thead><tbody>${d.kandungan.map(o => h`<tr data-q="${[o.tajuk, c(o, 'tajuk'), o.jenis, tp(o.jenis), o.kumpulan, o.status, tp(o.status), t(o.terbit ? 'z_terbit' : 'z_sembunyi')].join(' ').toLowerCase()}"><td><b>${c(o, 'tajuk')}</b></td><td>${tp(o.jenis)}${o.jenis === 'topik' ? h`<br><small>${t(o.kumpulan)}</small>` : ''}</td><td>${tp(o.status)}${o.terbit ? '' : h`<br><small>${t('z_sembunyi')}</small>`}</td><td><div class="row" style="gap:8px"><button class="b s p" data-a="sunting" data-v="${o.id}">${t('u127')}</button>${o.jenis === 'topik' ? h`<button class="b s p" data-a="suara" data-v="${o.id}">${ic(o.suara?.nota?.semak === false ? 'clock-3' : urlOk(o.audio) ? 'check' : 'volume-2')}${t('sg_suara')}</button>` : ''}</div></td></tr>`)}</tbody></table></div>`); S.a.k = d?.kandungan; S.a.suara = d?.suara; }
   if (x === 'pertanyaan') { let d; try { d = await Promise.all([api('pertanyaanPeserta'), api('pengguna')]); } catch (e) { return void isi('#ad', Promise.reject(e)); } const pm = d[1].filter(y => y.peranan === 'Pembimbing'); isi('#ad', Promise.resolve(d[0]), q => h`<h2>${t('u130')}</h2>${q.length ? q.map(y => kadSoal(y, z => h`<div class="row">${z.jenis === 'ai' ? h`<button class="b s" data-a="jawab" data-v="${z.id}">${t('u97')}</button>` : alatJawab(z)}${['soalan', 'tempahan'].includes(z.jenis) && pm.length ? h`<select data-a2="tugaskan" data-id="${z.id}" aria-label="${t('u98')}" style="width:auto">${pil([['', t('u98')], ...pm.map(m => [m.id, m.nama])], z.pembimbing)}</select>` : ''}</div>`)) : h`<p>${t('u89')}</p>`}`); S.a.q = d[0]; }
   if (x === 'terjemahan') { const d = await isi('#ad', api('semuaKandungan'), d => h`<h2>${t('u103')}</h2><p>${t('u131')}</p><form data-f="cariTerj" class="dua"><label class="f">${t('bahasa1')}<select id="tB" name="b">${pil(Object.entries(BAHASA).slice(1), S.a.tb)}</select></label><label class="f">${t('u132')}<select id="tK" name="k">${pil([['ui', t('u133')], ...d.kandungan.filter(o => o.jenis !== 'istilah').map(o => [o.id, `${tp(o.jenis)}: ${c(o, 'tajuk')}`])], S.a.tk)}</select></label><button class="b s" style="justify-self:start">${t('u134')}</button></form><div id="tj"></div>`); if (d) { S.a.k = d.kandungan; S.a.t = d.terjemahan; } }
   if (x === 'log') isi('#ad', api('log'), l => h`<h2>${t('u104')}</h2><p>${t('u137')}</p><div class="sc"><table><thead><tr><th>${t('u138')}</th><th>${t('u139')}</th><th>${t('u140')}</th></tr></thead><tbody>${l.map(y => h`<tr><td>${tkhMasa(y.masa)}</td><td>${tp(y.aksi)}</td><td>${y.rujukan}</td></tr>`)}</tbody></table></div>`);
@@ -1988,7 +2005,7 @@ addEventListener('offline', talian); addEventListener('online', () => { talian()
 function notaAudio(o) {
   const terj = S.terj[S.lang]?.[o.id + '.nota'];
   if (terj || !urlOk(o.audio)) return h`<div class="not">${ic('volume-2')} ${t('tiadaAudio')}</div>`;
-  if (o.suara?.nota) return h`<div class="not sgn">${ic('audio-lines')} ${t(o.suara.nota.ai ? 'sg_ai' : 'sg_rkm')}</div>`;
+  if (o.suara?.nota) return h`<div class="not sgn">${ic('audio-lines')} ${t(o.suara.nota.semak === false ? 'sg_ai0' : o.suara.nota.ai ? 'sg_ai' : 'sg_rkm')}</div>`;
   if (driveId(o.audio)) return h`<button class="b p" data-a="bukaAudio" data-v="${o.id}|audio">${ic('play')}${t('sg_main')}</button>`;
   return h`<audio controls preload="none" src="${o.audio}" style="width:100%"></audio>`;
 }
@@ -2016,7 +2033,7 @@ function sgMuat(o, slot, label) {
 function sgStatus(o, slot) {
   const m = slot === 'arab' ? 'audioArab' : 'audio', s = o.suara?.[slot];
   if (!urlOk(o[m])) return h`<p class="not">${t(slot === 'arab' ? 'sg_qari0' : 'sg_tiada')}</p>`;
-  return h`<div class="row">${rakamanAda(o, slot) ? h`<button class="b g s" type="button" data-a="sgDengar" data-v="${o.id}|${slot}">${ic('volume-2')}${t('dengar')}</button>` : h`<button class="b g s" type="button" data-a="bukaAudio" data-v="${o.id}|${m}">${ic('play')}${t('sg_main')}</button>`}<span class="tag ok">${t(slot === 'arab' ? 'sg_qari' : s?.ai ? 'sg_aiT' : 'sg_rkmT')}</span><button class="b d s" type="button" data-a="sgBuang" data-v="${o.id}|${slot}">${ic('trash-2')}${t('sg_buang')}</button></div>`;
+  return h`<div class="row">${rakamanAda(o, slot) ? h`<button class="b g s" type="button" data-a="sgDengar" data-v="${o.id}|${slot}">${ic('volume-2')}${t('dengar')}</button>` : h`<button class="b g s" type="button" data-a="bukaAudio" data-v="${o.id}|${m}">${ic('play')}${t('sg_main')}</button>`}<span class="tag ok">${t(slot === 'arab' ? 'sg_qari' : s?.semak === false ? 'sg_blm' : s?.ai ? 'sg_aiT' : 'sg_rkmT')}</span>${s?.semak === false ? h`<button class="b s" type="button" data-a="sahSuara" data-v="${o.id}|${s.f}">${ic('check')}${t('sg_sah')}</button>` : ''}<button class="b d s" type="button" data-a="sgBuang" data-v="${o.id}|${slot}">${ic('trash-2')}${t('sg_buang')}</button></div>`;
 }
 function sgIsi(o) {
   return h`${kepDialog(c(o, 'tajuk'))}<h3>${t('sg_nota')}</h3><p>${t('sg_nota_')}</p>${sgStatus(o, 'nota')}
@@ -2033,16 +2050,61 @@ Object.assign(A, {
   suara(e, v) { diamkan(); sgCuba = null; buka(sgIsi(sgTopik(v)), true, () => { diamkan(); sgCuba = null; if (laluan()[0] === 'admin') lukis(true); }); },
   sgDengar(e, v) { const [i, s] = v.split('|'); mainRakaman(e, sgTopik(i), s, 1, () => toast(t('gagalMuat'))); },
   janaSuara: (e, v) => sgSibuk(e, async () => {
-    diamkan(); sgCuba = null; $('#sgC').innerHTML = ''; let r; try { r = await api('janaSuara', { id: v, suara: $('#sgS').value }); } catch (x) { const k = $('#sgC'); if (k) { k.innerHTML = h`<p class="not" style="overflow-wrap:anywhere">${x.message}</p>`; k.scrollIntoView({ block: 'nearest' }); return; } throw x; } r = { ...r, ...await kecilkan(r.data, r.mime) }; const k = $('#sgC'); if (!k) return; sgCuba = { id: v, ...r };
+    diamkan(); sgCuba = null; $('#sgC').innerHTML = ''; const nama = $('#sgS').value; let r; try { r = await api('janaSuara', { id: v, suara: nama }); } catch (x) { const k = $('#sgC'); if (k) { k.innerHTML = h`<p class="not" style="overflow-wrap:anywhere">${x.message}</p>`; k.scrollIntoView({ block: 'nearest' }); return; } throw x; } r = { ...r, ...await kecilkan(r.data, r.mime) }; const k = $('#sgC'); if (!k) return; sgCuba = { id: v, suara: nama, ...r };
     k.innerHTML = h`<div class="kotak st" style="gap:12px"><b>${t('sg_semak')}</b><audio controls src="${URL.createObjectURL(keBlob(r.data, r.mime))}" style="width:100%"></audio><button class="b" data-a="lulusSuara" style="justify-self:start">${ic('check')}${t('sg_guna')}</button></div>`; $('audio', k).focus();
   }),
-  lulusSuara: e => sgCuba && sgSibuk(e, async () => { const q = sgCuba; await api('simpanSuara', { id: q.id, slot: 'nota', ai: true, cap: q.cap, data: q.data }); await sgSegar(q.id, 'sg_ok'); }),
+  lulusSuara: e => sgCuba && sgSibuk(e, async () => { const q = sgCuba; await api('simpanSuara', { id: q.id, slot: 'nota', ai: true, suara: q.suara, cap: q.cap, data: q.data }); await sgSegar(q.id, 'sg_ok'); }),
+  async sahSuara(e, v) { const [id, f] = v.split('|'); await api('sahSuara', { id, f }); await sgSegar(id, 'sg_sahOk'); },
   async sgBuang(e, v) { const [id, slot] = v.split('|'); if (await pasti(t('sg_pasti'), t('sg_buang'))) { await api('buangSuara', { id, slot }); await sgSegar(id, 'sg_dibuang'); } }
 });
 F.muatRakaman = async (d, f) => {
   const x = f.fail.files[0]; if (!x) return; if (x.size > 8e6) return toast(t('sg_besar'));
   const data = await new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1] || ''); r.onerror = no; r.readAsDataURL(x); });
   await api('simpanSuara', { id: d.id, slot: d.slot, izin: f.izin.checked, data }); await sgSegar(d.id, 'sg_ok');
+};
+
+/* ---- Jana semua: satu suara untuk semua topik ---- */
+let pukal = null; // {henti} semasa berjalan
+/** Topik tanpa audio, dan (jika dipilih) topik yang memakai suara AI lain. Rakaman manusia dan pautan sendiri tidak disentuh. */
+const pukalSenarai = (nama, ganti) => (S.a.k || []).filter(o => o.jenis === 'topik' && (!urlOk(o.audio) || ganti && o.suara?.nota?.ai && o.suara.nota.s !== nama));
+const pukalKira = () => { const n = pukalSenarai($('#pkS').value, $('#pkG').checked).length, b = $('[data-a=mulaPukal]'); $('#pkN').textContent = n ? tf('pk_n', n) : t('pk_tiada'); b.disabled = !n; };
+UBAH.pukalKira = pukalKira;
+A.suaraSemua = () => {
+  if (!S.a.suara) return void buka(h`${kepDialog(t('sg_semua'))}<p class="not">${t('sg_kunci')}</p>`);
+  const kira = {}; (S.a.k || []).forEach(o => { const s = o.suara?.nota?.s; if (s) kira[s] = (kira[s] || 0) + 1; }); const lalai = Object.keys(kira).sort((a, b) => kira[b] - kira[a])[0];
+  buka(h`${kepDialog(t('sg_semua'))}<p>${t('pk_')}</p><label class="f">${t('sg_pilih')}<select id="pkS" data-a2="pukalKira">${SUARA_AI.map(x => h`<option ${x === lalai ? new Html('selected') : ''}>${x}</option>`)}</select></label><label class="cek"><input id="pkG" type="checkbox" checked data-a2="pukalKira"><span>${t('pk_ganti')}</span></label><p><b id="pkN"></b></p><div id="pkB" class="st" style="gap:10px" aria-live="polite"></div><div class="row"><button class="b" data-a="mulaPukal">${ic('sparkles')}${t('pk_mula')}</button><button class="b p" data-a="hentiPukal" hidden>${ic('pause')}${t('pk_henti')}</button></div>`, true, () => { if (pukal) pukal.henti = true; });
+  pukalKira();
+};
+A.hentiPukal = e => { if (pukal) pukal.henti = true; e.disabled = true; };
+const PK_TUNGGU = { ms: 1000 }; // satu saat; dipendekkan dalam ujian
+A.mulaPukal = async e => {
+  if (pukal) return; const nama = $('#pkS').value, l = pukalSenarai(nama, $('#pkG').checked), k = pukal = { henti: false }, d = e.closest('dialog'), gagal = []; let siap = 0, berturut = 0, sebab = '', kunciSkrin = null;
+  const H = $('[data-a=hentiPukal]', d), papar = (i, m) => { $('#pkB', d).innerHTML = h`${palang(i / l.length, 1)}<b>${i} / ${l.length}</b><p>${m}</p>`; };
+  e.hidden = true; H.hidden = false; H.disabled = false; $('#pkS', d).disabled = $('#pkG', d).disabled = true;
+  try { kunciSkrin = await navigator.wakeLock?.request('screen'); } catch { }
+  for (let i = 0; i < l.length && !k.henti && !sebab; i++) {
+    const o = l[i], tajuk = c(o, 'tajuk');
+    for (let cuba = 1; ; cuba++) {
+      papar(i, tf('pk_kini', tajuk));
+      try {
+        const r = await api('janaSuara', { id: o.id, suara: nama }), m = await kecilkan(r.data, r.mime); await api('simpanSuara', { id: o.id, slot: 'nota', ai: true, semak: false, suara: nama, cap: r.cap, data: m.data }); siap++; berturut = 0;
+      } catch (x) {
+        if (x.kod === 'KUOTA' && cuba < 4) { // had seminit: tunggu, kemudian cuba topik yang sama semula
+          for (let s = Math.min(90, Math.ceil(+(/retry in ([\d.]+)s/i.exec(x.message) || [])[1] || 30) + 2); s > 0 && !k.henti; s--) { papar(i, tf('pk_tunggu', s)); await new Promise(z => setTimeout(z, PK_TUNGGU.ms)); }
+          if (!k.henti) continue;
+        } else if (['KUOTA', 'KUNCI', 'SESI', 'RANGKAIAN', 'TIADA_SUARA'].includes(x.kod)) sebab = x.message;
+        else { gagal.push(tajuk + ': ' + x.message); if (++berturut === 3) sebab = x.message; }
+      }
+      break;
+    }
+  }
+  kunciSkrin?.release().catch(() => { }); pukal = null;
+  try { await muat(true); const q = await api('semuaKandungan'); S.a.k = q.kandungan; } catch { }
+  if (d.isConnected) {
+    H.hidden = true; e.hidden = false; $('#pkS', d).disabled = $('#pkG', d).disabled = false; pukalKira();
+    $('#pkB', d).innerHTML = h`<p class="not"><b>${tf('pk_siap', siap, l.length)}</b> ${sebab ? h`<br>${sebab}<br>${t('pk_sambung')}` : ''}</p>${gagal.length ? h`<details><summary>${tf('pk_gagal', gagal.length)}</summary>${gagal.map(x => h`<p style="overflow-wrap:anywhere">${x}</p>`)}</details>` : ''}`;
+  }
+  if (laluan()[0] === 'admin') lukis(true); if (siap && !d.isConnected) toast(tf('pk_siap', siap, l.length));
 };
 
 </script>
