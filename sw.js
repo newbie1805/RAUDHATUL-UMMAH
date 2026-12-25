@@ -1,8 +1,9 @@
 // Raudhatul Ummah: simpanan luar talian. Tukar VERSI setiap kali index.html dikemas kini.
-const VERSI = 'ru-6b71934507';
-const ASAS = ['./', 'index.html', 'manifest.webmanifest', 'ikon-192.png?v=2'];
+const VERSI = 'ru-4424a5dbb0';
+const ASAS = ['./', 'index.html', 'manifest.webmanifest', 'ikon-192.png?v=2', 'ikon-512.png?v=2'];
+const AWAL = ['https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js', 'https://fonts.googleapis.com/css2?family=Amiri&family=Baloo+2:wght@700&family=Baloo+Thambi+2:wght@700&family=Marcellus&family=Nunito+Sans:wght@400;700;800&display=swap']; // disimpan awal supaya grafik 3D dan fon ada tanpa internet
 const LUAR = ['https://cdn.jsdelivr.net/npm/three@0.149.0/', 'https://fonts.googleapis.com/', 'https://fonts.gstatic.com/'];
-self.addEventListener('install', e => e.waitUntil(caches.open(VERSI).then(c => c.addAll(ASAS)).then(() => self.skipWaiting())));
+self.addEventListener('install', e => e.waitUntil(caches.open(VERSI).then(c => c.addAll(ASAS).then(() => Promise.allSettled(AWAL.map(u => c.add(u))))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('ru-') && x !== VERSI).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
   const u = e.request.url;
