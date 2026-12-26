@@ -1092,6 +1092,13 @@ const TEKS = {
   pk_sambung: ['Yang sudah siap kekal disimpan. Tekan Mula jana kemudian untuk menyambung bakinya.', 'Finished topics are saved. Press Start later to continue with the rest.', '已完成的已保存。稍后按“开始生成”继续其余主题。', 'முடிந்தவை சேமிக்கப்பட்டுள்ளன. மீதியைத் தொடர பின்னர் “தொடங்கு” பொத்தானை அழுத்தவும்.'],
   pk_hari: ['Kuota harian Gemini untuk hari ini telah habis, jadi menunggu tidak akan membantu. Sambung esok.', 'Your daily Gemini quota is used up, so waiting will not help. Continue tomorrow.', '今天的 Gemini 配额已用完，等待没有帮助。请明天继续。', 'இன்றைய Gemini ஒதுக்கீடு முடிந்துவிட்டது; காத்திருப்பதால் பயனில்லை. நாளை தொடரவும்.'],
   pk_peranti: ['Sementara itu, butang Dengar pada topik yang belum siap tetap menggunakan suara peranti.', 'Meanwhile, Listen on unfinished topics still uses the device voice.', '在此期间，未完成主题的“收听”仍使用设备自带语音。', 'இதற்கிடையில், முடியாத தலைப்புகளில் “கேள்” சாதனக் குரலையே பயன்படுத்தும்.'],
+  an_ai: ['Suara AI yang diluluskan oleh pentadbir.', 'AI voice approved by the admin.', 'AI 语音，已由管理员批准。', 'நிர்வாகி ஒப்புதல் அளித்த AI குரல்.'],
+  an_ai0: ['Suara AI, belum disemak oleh pentadbir.', 'AI voice, not yet checked by the admin.', 'AI 语音，管理员尚未检查。', 'AI குரல்; நிர்வாகி இன்னும் சரிபார்க்கவில்லை.'],
+  an_rkm: ['Rakaman suara daripada pentadbir.', 'Voice recording from the admin.', '管理员提供的录音。', 'நிர்வாகி வழங்கிய குரல் பதிவு.'],
+  sg_bhs: ['Bahasa suara', 'Audio language', '语音语言', 'ஒலி மொழி'],
+  sg_teks: ['Teks yang akan dibaca', 'Text that will be read', '将朗读的文字', 'வாசிக்கப்படும் உரை'],
+  sg_penutur: ['Terjemahan ini perlu disemak oleh penutur yang fasih. Minta mereka mendengar rakaman ini sebelum anda mengesahkannya.', 'This translation needs checking by a fluent speaker. Ask them to listen to the recording before you confirm it.', '此翻译需由母语者检查。确认前请让他们试听录音。', 'இந்த மொழிபெயர்ப்பை மொழி சரளமாகத் தெரிந்தவர் சரிபார்க்க வேண்டும். உறுதிப்படுத்தும் முன் பதிவை அவரைக் கேட்கச் சொல்லுங்கள்.'],
+  sg_r9: ['Terjemahan topik ini belum tersedia.', 'This topic has not been translated yet.', '此主题尚未翻译。', 'இந்தத் தலைப்பு இன்னும் மொழிபெயர்க்கப்படவில்லை.'],
   pk_gagal: ['{0} topik gagal', '{0} topics failed', '{0} 个主题失败', '{0} தலைப்புகள் தோல்வியடைந்தன'],
   sg_l5: ['jana suara pukal', 'bulk generated audio', '批量生成语音', 'மொத்த ஒலி உருவாக்கம்'],
   tiadaTerj: ['', 'This content is not translated yet, so it is shown in Malay.', '此内容尚未翻译，暂以马来文显示。', 'இந்த உள்ளடக்கம் இன்னும் மொழிபெயர்க்கப்படவில்லை; மலாய் மொழியில் காட்டப்படுகிறது.']
@@ -1256,11 +1263,14 @@ const pem = new Audio(), SENYAP = 'data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBA
 pem.preload = 'auto';
 function hentiRakaman() { pem.onended = pem.onerror = null; pem.pause(); pulihBut?.(); pulihBut = null; }
 const diamkan = () => { rakam?.r.abort(); sebut++; hentiRakaman(); window.speechSynthesis?.cancel(); };
-const rakamanAda = (o, slot) => !!o && !!(o.suara?.[slot]?.f || urlOk(o[slot === 'arab' ? 'audioArab' : 'audio']) && !driveId(o[slot === 'arab' ? 'audioArab' : 'audio']));
+/** Slot rakaman nota bagi bahasa yang dipaparkan. Topik tanpa terjemahan dipaparkan dan dibaca dalam Bahasa Melayu. */
+const slotNota = (o, b = S.lang) => b === 'ms' || !S.terj[b]?.[o?.id + '.nota'] ? 'nota' : 'nota_' + b;
+const medanAudio = slot => ({ nota: 'audio', arab: 'audioArab' })[slot] || '';
+const rakamanAda = (o, slot) => !!o && !!(o.suara?.[slot]?.f || urlOk(o[medanAudio(slot)]) && !driveId(o[medanAudio(slot)]));
 const keBlob = (d, m) => new Blob([Uint8Array.from(atob(d), x => x.charCodeAt(0))], { type: m });
 /** Audio yang pernah didengar disimpan pada peranti, jadi ia boleh dimainkan semula tanpa internet. */
 async function ambilRakaman(o, slot) {
-  const f = o.suara?.[slot]?.f; if (!f) return o[slot === 'arab' ? 'audioArab' : 'audio'];
+  const f = o.suara?.[slot]?.f; if (!f) return o[medanAudio(slot)];
   if (rkmIngat.has(f)) return rkmIngat.get(f);
   const k = 'https://audio.invalid/' + f; let gd = null, b = null;
   try { gd = await caches.open('suara-1'); b = await (await gd.match(k))?.blob(); } catch { }
@@ -1500,7 +1510,7 @@ async function muatAdmin(x) {
   if (x === 'ringkasan') isi('#ad', api('statistik'), s => { const tpk = Object.entries(s.topik).filter(([i]) => cariId(i)).sort((a, b) => b[1] - a[1]).slice(0, 8), mx = tpk[0]?.[1] || 1, br = (o, n) => h`<div class="kotak st" style="gap:9px"><h3>${n}</h3>${Object.entries(o).map(([k, v]) => h`<div><div class="row sp"><span>${BAHASA[k] || tp(k)}</span><b>${v}</b></div>${palang(v / Math.max(...Object.values(o)), 1)}</div>`)}${Object.keys(o).length ? '' : h`<p>${t('u113')}</p>`}</div>`;
     return h`<div class="jbs">${jubin(s.pengguna, t('u105'), '#admin-pengguna', 'circle-user')}${jubin(s.pertanyaan.baharu || 0, t('u106'), '#admin-pertanyaan', 'circle-help')}${jubin(s.kandungan, t('u107'), '#admin-kandungan', 'library')}${jubin(s.status.draf || 0, t('u108'), '#admin-kandungan', 'clock-3')}</div><div class="carta">${br(s.peranan, t('u109'))}${br(s.bahasa, t('u110'))}${br(s.status, t('u111'))}<div class="kotak st" style="gap:9px"><h3>${t('u112')}</h3>${tpk.length ? tpk.map(([i, v]) => h`<div><div class="row sp"><span>${c(cariId(i), 'tajuk')}</span><b>${v}</b></div>${palang(v / mx, 1)}</div>`) : h`<p>${t('u113')}</p>`}</div></div>`; });
   if (x === 'pengguna') { const d = await isi('#ad', api('pengguna'), u => { const pm = [['', t('u114')], ...u.filter(y => y.peranan === 'Pembimbing').map(y => [y.id, y.nama])]; return h`<h2>${t('u115')}</h2><form data-f="tambahPembimbing" class="dua"><label class="f">${t('u116')}<input id="tpN" name="nama" required maxlength="80"></label><label class="f">${t('u117')}<input id="tpB" name="kategori" maxlength="120"></label><button class="b s" style="justify-self:start">${t('u118')}</button></form><h2>${t('u102')}</h2><p>${t('u119')}</p>${(n => n ? h`<div class="kotak row sp"><h3>${tf('p_nTiada', n)}</h3><button class="b s" data-a="agih">${t('p_agih')}</button></div>` : '')(u.filter(y => y.peranan === 'Mualaf' && y.aktif && !u.some(z => z.id === y.pembimbing && z.peranan === 'Pembimbing' && z.aktif)).length)}<div class="sc"><table><thead><tr><th>${t('u116')}</th><th>${t('u109')}</th><th>${t('b_pemb')}</th><th>${t('u120')}</th></tr></thead><tbody>${u.map(y => h`<tr data-id="${y.id}"><td><b>${y.nama}</b><br><small>${tkh(y.dicipta)} · ${BAHASA[y.bahasa] || ''}</small></td>${y.id === S.u.id ? h`<td colspan="3">${t('r_' + y.peranan)} ${t('z_anda')}</td>` : h`<td><select data-a2="kemasPengguna" name="peranan" aria-label="${tf('z_perP', y.nama)}">${pil(['Mualaf', 'Pembimbing', 'Pentadbir'].map(z => [z, t('r_' + z)]), y.peranan)}</select></td><td><select data-a2="kemasPengguna" name="pembimbing" aria-label="${tf('z_perB', y.nama)}">${pil(pm, y.pembimbing)}</select></td><td><select data-a2="kemasPengguna" name="aktif" aria-label="${tf('z_perA', y.nama)}">${pil([['ya', t('u121')], ['tidak', t('u122')]], y.aktif ? 'ya' : 'tidak')}</select>${y.peranan !== 'Mualaf' && y.aktif ? h`<button class="b s p" style="margin-top:8px" data-a="pautanPetugas" data-v="${y.id}">${t('u123')}</button>` : ''}</td>`}</tr>`)}</tbody></table></div>`; }); S.a.pengguna = d; }
-  if (x === 'kandungan') { const d = await isi('#ad', api('semuaKandungan'), d => h`<div class="row sp"><h2>${t('u101')}</h2><button class="b s" data-a="sunting" data-v="">${ic('plus')}${t('u125')}</button></div><div class="row sp"><p>${ic('volume-2')} ${tf('sg_bil', d.kandungan.filter(o => o.jenis === 'topik' && urlOk(o.audio)).length, d.kandungan.filter(o => o.jenis === 'topik').length)}${(n => n ? ' ' + tf('sg_blmN', n) : '')(d.kandungan.filter(o => o.suara?.nota?.semak === false).length)}</p><button class="b g s" data-a="suaraSemua">${ic('sparkles')}${t('sg_semua')}</button></div><label class="f">${t('cari')}<input id="cariKandungan" type="search" data-cari="#ad tbody tr" placeholder="${t('u128')}"></label><div class="sc"><table><thead><tr><th>${t('b_tajuk')}</th><th>${t('b_jenis')}</th><th>${t('u129')}</th><th></th></tr></thead><tbody>${d.kandungan.map(o => h`<tr data-q="${[o.tajuk, c(o, 'tajuk'), o.jenis, tp(o.jenis), o.kumpulan, o.status, tp(o.status), t(o.terbit ? 'z_terbit' : 'z_sembunyi')].join(' ').toLowerCase()}"><td><b>${c(o, 'tajuk')}</b></td><td>${tp(o.jenis)}${o.jenis === 'topik' ? h`<br><small>${t(o.kumpulan)}</small>` : ''}</td><td>${tp(o.status)}${o.terbit ? '' : h`<br><small>${t('z_sembunyi')}</small>`}</td><td><div class="row" style="gap:8px"><button class="b s p" data-a="sunting" data-v="${o.id}">${t('u127')}</button>${o.jenis === 'topik' ? h`<button class="b s p" data-a="suara" data-v="${o.id}">${ic(o.suara?.nota?.semak === false ? 'clock-3' : urlOk(o.audio) ? 'check' : 'volume-2')}${t('sg_suara')}</button>` : ''}</div></td></tr>`)}</tbody></table></div>`); S.a.k = d?.kandungan; S.a.suara = d?.suara; }
+  if (x === 'kandungan') { const d = await isi('#ad', api('semuaKandungan'), d => h`<div class="row sp"><h2>${t('u101')}</h2><button class="b s" data-a="sunting" data-v="">${ic('plus')}${t('u125')}</button></div><div class="row sp"><p>${ic('volume-2')} ${tf('sg_bil', d.kandungan.filter(o => o.jenis === 'topik' && (urlOk(o.audio) || SLOT_NOTA.some(s => o.suara?.[s]))).length, d.kandungan.filter(o => o.jenis === 'topik').length)}${(n => n ? ' ' + tf('sg_blmN', n) : '')(d.kandungan.reduce((a, o) => a + SLOT_NOTA.filter(s => o.suara?.[s]?.semak === false).length, 0))}<br><small>${URUT.map(b => h`<span style="display:inline-block;margin-right:14px">${BAHASA[b]}: <b>${d.kandungan.filter(o => b === 'ms' ? o.jenis === 'topik' && urlOk(o.audio) : o.suara?.['nota_' + b]).length}</b></span>`)}</small></p><button class="b g s" data-a="suaraSemua">${ic('sparkles')}${t('sg_semua')}</button></div><label class="f">${t('cari')}<input id="cariKandungan" type="search" data-cari="#ad tbody tr" placeholder="${t('u128')}"></label><div class="sc"><table><thead><tr><th>${t('b_tajuk')}</th><th>${t('b_jenis')}</th><th>${t('u129')}</th><th></th></tr></thead><tbody>${d.kandungan.map(o => h`<tr data-q="${[o.tajuk, c(o, 'tajuk'), o.jenis, tp(o.jenis), o.kumpulan, o.status, tp(o.status), t(o.terbit ? 'z_terbit' : 'z_sembunyi')].join(' ').toLowerCase()}"><td><b>${c(o, 'tajuk')}</b></td><td>${tp(o.jenis)}${o.jenis === 'topik' ? h`<br><small>${t(o.kumpulan)}</small>` : ''}</td><td>${tp(o.status)}${o.terbit ? '' : h`<br><small>${t('z_sembunyi')}</small>`}</td><td><div class="row" style="gap:8px"><button class="b s p" data-a="sunting" data-v="${o.id}">${t('u127')}</button>${o.jenis === 'topik' ? h`<button class="b s p" data-a="suara" data-v="${o.id}">${ic(SLOT_NOTA.some(s => o.suara?.[s]?.semak === false) ? 'clock-3' : urlOk(o.audio) ? 'check' : 'volume-2')}${t('sg_suara')}</button>` : ''}</div></td></tr>`)}</tbody></table></div>`); S.a.k = d?.kandungan; S.a.suara = d?.suara; }
   if (x === 'pertanyaan') { let d; try { d = await Promise.all([api('pertanyaanPeserta'), api('pengguna')]); } catch (e) { return void isi('#ad', Promise.reject(e)); } const pm = d[1].filter(y => y.peranan === 'Pembimbing'); isi('#ad', Promise.resolve(d[0]), q => h`<h2>${t('u130')}</h2>${q.length ? q.map(y => kadSoal(y, z => h`<div class="row">${z.jenis === 'ai' ? h`<button class="b s" data-a="jawab" data-v="${z.id}">${t('u97')}</button>` : alatJawab(z)}${['soalan', 'tempahan'].includes(z.jenis) && pm.length ? h`<select data-a2="tugaskan" data-id="${z.id}" aria-label="${t('u98')}" style="width:auto">${pil([['', t('u98')], ...pm.map(m => [m.id, m.nama])], z.pembimbing)}</select>` : ''}</div>`)) : h`<p>${t('u89')}</p>`}`); S.a.q = d[0]; }
   if (x === 'terjemahan') { const d = await isi('#ad', api('semuaKandungan'), d => h`<h2>${t('u103')}</h2><p>${t('u131')}</p><form data-f="cariTerj" class="dua"><label class="f">${t('bahasa1')}<select id="tB" name="b">${pil(Object.entries(BAHASA).slice(1), S.a.tb)}</select></label><label class="f">${t('u132')}<select id="tK" name="k">${pil([['ui', t('u133')], ...d.kandungan.filter(o => o.jenis !== 'istilah').map(o => [o.id, `${tp(o.jenis)}: ${c(o, 'tajuk')}`])], S.a.tk)}</select></label><button class="b s" style="justify-self:start">${t('u134')}</button></form><div id="tj"></div>`); if (d) { S.a.k = d.kandungan; S.a.t = d.terjemahan; } }
   if (x === 'log') isi('#ad', api('log'), l => h`<h2>${t('u104')}</h2><p>${t('u137')}</p><div class="sc"><table><thead><tr><th>${t('u138')}</th><th>${t('u139')}</th><th>${t('u140')}</th></tr></thead><tbody>${l.map(y => h`<tr><td>${tkhMasa(y.masa)}</td><td>${tp(y.aksi)}</td><td>${y.rujukan}</td></tr>`)}</tbody></table></div>`);
@@ -1575,7 +1585,7 @@ const A = {
   bunyi(e) { S.bunyi = !S.bunyi; simpan.set('bunyi', S.bunyi); e.innerHTML = h`${ic(S.bunyi ? 'volume-2' : 'volume-x')}${t(S.bunyi ? 'k_hidup' : 'k_mati')}`; nada(660); },
   fav(e, v) { const i = S.maju.fav.indexOf(v), on = i < 0; on ? S.maju.fav.push(v) : S.maju.fav.splice(i, 1); simpanMaju(); $$(`[data-a=fav][data-v="${v}"]`).forEach(x => { x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); }); if (on) nada(784); },
   fs(e, v) { S.fs = Math.min(1.6, Math.max(.9, +(S.fs + v * .1).toFixed(1))); simpan.set('fs', S.fs); document.documentElement.style.setProperty('--fs', S.fs); },
-  dengarNota(e, v) { const o = cariId(v), ada = S.terj[S.lang]?.[v + '.nota']; const peranti = () => cakap([c(o, 'tajuk'), c(o, 'ringkas'), c(o, 'nota'), c(o, 'langkah')].filter(Boolean).join('\n'), ada ? S.lang : 'ms'); !ada && rakamanAda(o, 'nota') ? mainRakaman(e, o, 'nota', 1, peranti) : peranti(); },
+  dengarNota(e, v) { const o = cariId(v), ada = S.terj[S.lang]?.[v + '.nota']; const peranti = () => cakap([c(o, 'tajuk'), c(o, 'ringkas'), c(o, 'nota'), c(o, 'langkah')].filter(Boolean).join('\n'), ada ? S.lang : 'ms'); rakamanAda(o, slotNota(o)) ? mainRakaman(e, o, slotNota(o), 1, peranti) : peranti(); },
   arab: (e, v, r = 1, k = .8) => { const o = cariId(v), peranti = () => cakap(o.arab, 'ar', k); rakamanAda(o, 'arab') ? mainRakaman(e, o, 'arab', r, peranti) : peranti(); }, arabP: (e, v) => A.arab(e, v, .75, .5),
   bukaAudio(e, v) { const [i, m] = v.split('|'), o = cariId(i); diamkan(); buka(h`${kepDialog(c(o, 'tajuk'))}${pemain(o[m])}`, true); }, diam: diamkan,
   sebut(e, v) { const [i, m, b] = v.split('|'); cakap(cariId(i)[m], b); catat('istilah', i); },
@@ -1618,7 +1628,7 @@ const F = { // borang: (data, form)
     const m = d.k === 'ui' ? Object.keys(TEKS).map(k => ['ui.' + k, TEKS[k][0] || TEKS[k][1], URUT.includes(d.b) ? TEKS[k][URUT.indexOf(d.b)] : '']) : ['tajuk', 'ringkas', 'mudah', 'nota', 'langkah', 'maksud', 'soal', 'kuiz', 'arahan', 'item'].filter(k => o[k]).map(k => [d.k + '.' + k, o[k], '']);
     $('#tj').innerHTML = h`<form data-f="simpanTerj">${m.map(([k, a, l]) => h`<label class="f"><span style="white-space:pre-line">${a}</span><textarea id="t_${k}" name="${k}" data-asal="${ada[k] || ''}" placeholder="${l}" style="min-height:64px">${ada[k] || ''}</textarea></label>`)}<button class="b" style="position:sticky;bottom:76px">${t('u135')}</button></form>`;
   },
-  async simpanTerj(d, f) { let n = 0; for (const e of $$('textarea', f)) if (e.value.trim() !== e.dataset.asal) { await api('simpanTerjemahan', { bahasa: S.a.tb, kunci: e.name, teks: e.value }); e.dataset.asal = e.value.trim(); n++; } await muat(true); toast(n ? tf('z_jumT', n) : t('u136')); }
+  async simpanTerj(d, f) { let n = 0, lepas = false; for (const e of $$('textarea', f)) if (e.value.trim() !== e.dataset.asal) { const r = await api('simpanTerjemahan', { bahasa: S.a.tb, kunci: e.name, teks: e.value }); e.dataset.asal = e.value.trim(); n++; lepas ||= r?.lepas; } await muat(true); toast(lepas ? t('sg_lepas') : n ? tf('z_jumT', n) : t('u136')); }
 };
 const contoh = () => { if (!S.u || !tamu()) return false; toast(t('c_contoh')); return true; }; // petugas dalam paparan muallaf
 const UBAH = { // perubahan pada <select>
@@ -1887,9 +1897,9 @@ const butangAV = () => h`<section class="avs"><div class="w"><button class="avb"
 A.modAV = () => { S.av = !S.av; simpan.set('av', S.av); pakaiTetapan(); getar(20); nada(S.av ? 660 : 440, S.av ? 880 : 330); $('dialog[open]')?.close(); const y = scrollY; lukis(true); scrollTo(0, y); toast(t(S.av ? 'av_on' : 'av_off')); };
 /** Teks ringkas untuk mod ini: medan "mudah" jika pentadbir sudah mengisinya, jika tidak ringkasan sedia ada. Tiada ayat baharu direka. */
 const teksMudah = o => S.terj[S.lang]?.[o.id + '.mudah'] || (S.lang === 'ms' || !URUT.includes(S.lang) ? o.mudah : '') || c(o, 'ringkas');
-const notaAV = o => h`<div class="avn"><div class="avg ada-g3" style="--c:${MODUL[o.kumpulan]?.c}">${ic(o.ikon)}${g3(namaG3('#topik-' + o.id), 520, { hidup: 1 })}</div><p class="avt">${teksMudah(o)}</p><button class="b g dgr2" data-a="${rakamanAda(o, 'nota') && !S.terj[S.lang]?.[o.id + '.nota'] ? 'dengarNota' : 'bacaKad'}" data-v="${o.id}">${ic('volume-2')}${t('dengar')}</button></div><details><summary>${t('av_penuh')}</summary><div class="teks" style="padding-bottom:16px">${baris(c(o, 'nota')).map(p => h`<p>${p}</p>`)}</div></details>`;
-A.bacaKad = (e, v) => { const o = cariId(v); if (!o) return; getar(); cakap([c(o, 'tajuk'), o.jenis === 'topik' ? teksMudah(o) : c(o, 'ringkas') || c(o, 'arahan')].filter(Boolean).join('.\n'), S.terj[S.lang]?.[v + '.tajuk'] ? S.lang : 'ms'); };
-A.bacaLangkah = (e, v) => { const [i, n] = v.split('|'), o = cariId(i); getar(); cakap(baris(c(o, 'langkah'))[+n], S.terj[S.lang]?.[i + '.langkah'] ? S.lang : 'ms'); };
+const notaAV = o => h`<div class="avn"><div class="avg ada-g3" style="--c:${MODUL[o.kumpulan]?.c}">${ic(o.ikon)}${g3(namaG3('#topik-' + o.id), 520, { hidup: 1 })}</div><p class="avt">${teksMudah(o)}</p><button class="b g dgr2" data-a="${rakamanAda(o, slotNota(o)) ? 'dengarNota' : 'bacaKad'}" data-v="${o.id}">${ic('volume-2')}${t('dengar')}</button></div><details><summary>${t('av_penuh')}</summary><div class="teks" style="padding-bottom:16px">${baris(c(o, 'nota')).map(p => h`<p>${p}</p>`)}</div></details>`;
+A.bacaKad = (e, v) => { const o = cariId(v); if (!o) return; getar(); mainBahagian(o, -1, () => cakap([c(o, 'tajuk'), o.jenis === 'topik' ? teksMudah(o) : c(o, 'ringkas') || c(o, 'arahan')].filter(Boolean).join('.\n'), S.terj[S.lang]?.[v + '.tajuk'] ? S.lang : 'ms')); };
+A.bacaLangkah = (e, v) => { const [i, n] = v.split('|'), o = cariId(i); getar(); mainBahagian(o, +n, () => cakap(baris(c(o, 'langkah'))[+n], S.terj[S.lang]?.[i + '.langkah'] ? S.lang : 'ms')); };
 /** Letak butang suara besar di sebelah setiap kad pelajaran dan permainan. */
 function hiasAV(v) {
   if (!S.av) return;
@@ -2003,14 +2013,17 @@ function talian() { const e = $('#talian'), m = !navigator.onLine; e.hidden = !m
 addEventListener('offline', talian); addEventListener('online', () => { talian(); if (S.u) simpanMaju(); muat(); toast(t('tl_ada')); }); talian();
 
 /* ================= SUARA PELAJARAN: papan murid dan panel pentadbir ================= */
-/** Keterangan audio pada halaman topik. Rakaman nota dalam Bahasa Melayu, jadi ia tidak digunakan apabila nota dipaparkan dalam terjemahan. */
+/** Keterangan audio pada halaman topik. Setiap bahasa ada rakamannya sendiri. */
 function notaAudio(o) {
-  const terj = S.terj[S.lang]?.[o.id + '.nota'];
-  if (terj || !urlOk(o.audio)) return h`<div class="not">${ic('volume-2')} ${t('tiadaAudio')}</div>`;
-  if (o.suara?.nota) return h`<div class="not sgn">${ic('audio-lines')} ${t(o.suara.nota.semak === false ? 'sg_ai0' : o.suara.nota.ai ? 'sg_ai' : 'sg_rkm')}</div>`;
+  const s = o.suara?.[slotNota(o)], terj = slotNota(o) !== 'nota';
+  if (!s && (terj || !urlOk(o.audio))) return h`<div class="not">${ic('volume-2')} ${t('tiadaAudio')}</div>`;
+  if (s) return h`<div class="not sgn">${ic('audio-lines')} ${t(s.semak === false ? 'sg_ai0' : s.ai ? 'sg_ai' : 'sg_rkm')}</div>`;
   if (driveId(o.audio)) return h`<button class="b p" data-a="bukaAudio" data-v="${o.id}|audio">${ic('play')}${t('sg_main')}</button>`;
   return h`<audio controls preload="none" src="${o.audio}" style="width:100%"></audio>`;
 }
+const SLOT_NOTA = ['nota', 'nota_en', 'nota_zh', 'nota_ta'], slotB = b => b === 'ms' ? 'nota' : 'nota_' + b;
+/** Pilihan bahasa suara dalam panel pentadbir. */
+const sgB = () => S.a.sb ||= URUT.includes(S.lang) ? S.lang : 'ms', sgBahasa = (id, k) => h`<label class="f" style="max-width:320px">${t('sg_bhs')}<select id="${id}" data-a2="${k}">${URUT.map(b => h`<option value="${b}" ${b === sgB() ? new Html('selected') : ''}>${BAHASA[b]}</option>`)}</select></label>`;
 const SUARA_AI = ['Kore', 'Aoede', 'Charon', 'Enceladus', 'Puck', 'Fenrir'];
 const LAME = 'https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js', LAME_SRI = 'sha384-xuasJXVcyv3hZq0eYpelEkBC8l4yufatZXDsKuyCU2rqfhDCb+ftuE/mSfZAteiK';
 /** Gemini memberi WAV yang besar. Mampatkan kepada MP3 (kira-kira 8 kali lebih kecil) di pelayar pentadbir; jika gagal, WAV asal digunakan. */
@@ -2027,6 +2040,8 @@ async function kecilkan(data, mime) {
     return { data: u.slice(u.indexOf(',') + 1), mime: 'audio/mpeg' };
   } catch (x) { console.warn('MP3', x); return { data, mime }; }
 }
+/** Suara yang paling banyak digunakan setakat ini, supaya topik baharu sepadan dengan yang lain. */
+const suaraLalai = () => { const kira = {}; (S.a.k || []).forEach(o => { SLOT_NOTA.forEach(k => { const s = o.suara?.[k]?.s; if (s) kira[s] = (kira[s] || 0) + 1; }); }); return Object.keys(kira).sort((a, b) => kira[b] - kira[a])[0] || 'Puck'; };
 let sgCuba = null; // suara yang dijana tetapi belum diluluskan
 const sgTopik = id => S.a.k?.find(x => x.id === id) || cariId(id);
 function sgMuat(o, slot, label) {
@@ -2034,29 +2049,31 @@ function sgMuat(o, slot, label) {
 }
 function sgStatus(o, slot) {
   const m = slot === 'arab' ? 'audioArab' : 'audio', s = o.suara?.[slot];
-  if (!urlOk(o[m])) return h`<p class="not">${t(slot === 'arab' ? 'sg_qari0' : 'sg_tiada')}</p>`;
-  return h`<div class="row">${rakamanAda(o, slot) ? h`<button class="b g s" type="button" data-a="sgDengar" data-v="${o.id}|${slot}">${ic('volume-2')}${t('dengar')}</button>` : h`<button class="b g s" type="button" data-a="bukaAudio" data-v="${o.id}|${m}">${ic('play')}${t('sg_main')}</button>`}<span class="tag ok">${t(slot === 'arab' ? 'sg_qari' : s?.semak === false ? 'sg_blm' : s?.ai ? 'sg_aiT' : 'sg_rkmT')}</span>${s?.semak === false ? h`<button class="b s" type="button" data-a="sahSuara" data-v="${o.id}|${s.f}">${ic('check')}${t('sg_sah')}</button>` : ''}<button class="b d s" type="button" data-a="sgBuang" data-v="${o.id}|${slot}">${ic('trash-2')}${t('sg_buang')}</button></div>`;
+  if (!s && (SLOT_NOTA.indexOf(slot) > 0 || !urlOk(o[m]))) return h`<p class="not">${t(slot === 'arab' ? 'sg_qari0' : 'sg_tiada')}</p>`;
+  return h`<div class="row">${rakamanAda(o, slot) ? h`<button class="b g s" type="button" data-a="sgDengar" data-v="${o.id}|${slot}">${ic('volume-2')}${t('dengar')}</button>` : h`<button class="b g s" type="button" data-a="bukaAudio" data-v="${o.id}|${m}">${ic('play')}${t('sg_main')}</button>`}<span class="tag ok">${t(slot === 'arab' ? 'sg_qari' : s?.semak === false ? 'sg_blm' : s?.ai ? 'sg_aiT' : 'sg_rkmT')}</span>${s?.semak === false ? h`<button class="b s" type="button" data-a="sahSuara" data-v="${o.id}|${s.f}|${slot}">${ic('check')}${t('sg_sah')}</button>` : ''}<button class="b d s" type="button" data-a="sgBuang" data-v="${o.id}|${slot}">${ic('trash-2')}${t('sg_buang')}</button></div>`;
 }
 function sgIsi(o) {
-  return h`${kepDialog(c(o, 'tajuk'))}<h3>${t('sg_nota')}</h3><p>${t('sg_nota_')}</p>${sgStatus(o, 'nota')}
-  ${S.a.suara ? h`<div class="row" style="align-items:end"><label class="f" style="flex:1 1 160px">${t('sg_pilih')}<select id="sgS">${SUARA_AI.map(x => h`<option>${x}</option>`)}</select></label><button class="b" data-a="janaSuara" data-v="${o.id}">${ic('sparkles')}${t('sg_jana')}</button></div>` : h`<p class="not">${t('sg_kunci')}</p>`}<div id="sgC" aria-live="polite"></div>
-  <details><summary>${t('sg_sendiri')}</summary>${sgMuat(o, 'nota', t('sg_fail'))}</details>
+  const slot = slotB(sgB()), ada = slot === 'nota' || !!S.terj[sgB()]?.[o.id + '.nota'];
+  return h`${kepDialog(c(o, 'tajuk'))}<h3>${t('sg_nota')}</h3><p>${t('sg_nota_')}</p>${sgBahasa('sgB', 'sgTukar')}${ada ? h`${sgStatus(o, slot)}${slot === 'nota' ? '' : h`<details><summary>${t('sg_teks')}</summary><p lang="${sgB()}" style="white-space:pre-line">${['tajuk', 'ringkas', 'nota', 'langkah'].map(m => S.terj[sgB()]?.[o.id + '.' + m] || o[m]).filter(Boolean).join('\n')}</p></details><p class="not">${t('sg_penutur')}</p>`}` : h`<p class="not">${t('sg_r9')}</p>`}
+  ${!ada ? '' : S.a.suara ? h`<div class="row" style="align-items:end"><label class="f" style="flex:1 1 160px">${t('sg_pilih')}<select id="sgS">${SUARA_AI.map(x => h`<option ${x === suaraLalai() ? new Html('selected') : ''}>${x}</option>`)}</select></label><button class="b" data-a="janaSuara" data-v="${o.id}">${ic('sparkles')}${t('sg_jana')}</button></div>` : h`<p class="not">${t('sg_kunci')}</p>`}<div id="sgC" aria-live="polite"></div>
+  ${ada ? h`<details><summary>${t('sg_sendiri')}</summary>${sgMuat(o, slot, t('sg_fail'))}</details>` : ''}
   ${o.arab ? h`<h3>${t('sg_arab')}</h3><p class="arab" lang="ar" style="font-size:28px">${o.arab}</p><p>${t('sg_arab_')}</p>${sgStatus(o, 'arab')}${sgMuat(o, 'arab', t('sg_failQ'))}` : ''}`;
 }
 async function sgSegar(id, m) {
   sgCuba = null; await muat(true); const d = await api('semuaKandungan'); S.a.k = d.kandungan; S.a.suara = d.suara;
   const b = $('dialog[open] #sgC')?.closest('dialog'), o = sgTopik(id); if (b && o) b.firstElementChild.innerHTML = sgIsi(o); toast(t(m));
 }
+UBAH.sgTukar = e => { diamkan(); S.a.sb = e.value; sgCuba = null; const b = e.closest('dialog'), id = S.a.sid; b.firstElementChild.innerHTML = sgIsi(sgTopik(id)); $('#sgB', b).focus(); };
 const sgSibuk = async (e, f) => { const a = e.innerHTML; e.disabled = true; e.textContent = t('sg_tunggu'); try { await f(); } finally { if (e.isConnected) { e.disabled = false; e.innerHTML = a; } } };
 Object.assign(A, {
-  suara(e, v) { diamkan(); sgCuba = null; buka(sgIsi(sgTopik(v)), true, () => { diamkan(); sgCuba = null; if (laluan()[0] === 'admin') lukis(true); }); },
+  suara(e, v) { diamkan(); sgCuba = null; S.a.sid = v; buka(sgIsi(sgTopik(v)), true, () => { diamkan(); sgCuba = null; if (laluan()[0] === 'admin') lukis(true); }); },
   sgDengar(e, v) { const [i, s] = v.split('|'); mainRakaman(e, sgTopik(i), s, 1, () => toast(t('gagalMuat'))); },
   janaSuara: (e, v) => sgSibuk(e, async () => {
-    diamkan(); sgCuba = null; $('#sgC').innerHTML = ''; const nama = $('#sgS').value; let r; try { r = await api('janaSuara', { id: v, suara: nama }); } catch (x) { const k = $('#sgC'); if (k) { k.innerHTML = h`<p class="not" style="overflow-wrap:anywhere">${x.message}</p>`; k.scrollIntoView({ block: 'nearest' }); return; } throw x; } r = { ...r, ...await kecilkan(r.data, r.mime) }; const k = $('#sgC'); if (!k) return; sgCuba = { id: v, suara: nama, ...r };
+    diamkan(); sgCuba = null; $('#sgC').innerHTML = ''; const nama = $('#sgS').value, slot = slotB(sgB()); let r; try { r = await api('janaSuara', { id: v, slot, suara: nama }); } catch (x) { const k = $('#sgC'); if (k) { k.innerHTML = h`<p class="not" style="overflow-wrap:anywhere">${x.message}</p>`; k.scrollIntoView({ block: 'nearest' }); return; } throw x; } r = { ...r, ...await kecilkan(r.data, r.mime) }; const k = $('#sgC'); if (!k || slot !== slotB(sgB())) return; sgCuba = { id: v, slot, suara: nama, ...r };
     k.innerHTML = h`<div class="kotak st" style="gap:12px"><b>${t('sg_semak')}</b><audio controls src="${URL.createObjectURL(keBlob(r.data, r.mime))}" style="width:100%"></audio><button class="b" data-a="lulusSuara" style="justify-self:start">${ic('check')}${t('sg_guna')}</button></div>`; $('audio', k).focus();
   }),
-  lulusSuara: e => sgCuba && sgSibuk(e, async () => { const q = sgCuba; await api('simpanSuara', { id: q.id, slot: 'nota', ai: true, suara: q.suara, cap: q.cap, data: q.data }); await sgSegar(q.id, 'sg_ok'); }),
-  async sahSuara(e, v) { const [id, f] = v.split('|'); await api('sahSuara', { id, f }); await sgSegar(id, 'sg_sahOk'); },
+  lulusSuara: e => sgCuba && sgSibuk(e, async () => { const q = sgCuba; await api('simpanSuara', { id: q.id, slot: q.slot, ai: true, suara: q.suara, cap: q.cap, data: q.data }); await sgSegar(q.id, 'sg_ok'); }),
+  async sahSuara(e, v) { const [id, f, slot] = v.split('|'); await api('sahSuara', { id, f, slot }); await sgSegar(id, 'sg_sahOk'); },
   async sgBuang(e, v) { const [id, slot] = v.split('|'); if (await pasti(t('sg_pasti'), t('sg_buang'))) { await api('buangSuara', { id, slot }); await sgSegar(id, 'sg_dibuang'); } }
 });
 F.muatRakaman = async (d, f) => {
@@ -2068,28 +2085,28 @@ F.muatRakaman = async (d, f) => {
 /* ---- Jana semua: satu suara untuk semua topik ---- */
 let pukal = null; // {henti} semasa berjalan
 /** Topik tanpa audio, dan (jika dipilih) topik yang memakai suara AI lain. Rakaman manusia dan pautan sendiri tidak disentuh. */
-const pukalSenarai = (nama, ganti) => (S.a.k || []).filter(o => o.jenis === 'topik' && (!urlOk(o.audio) || ganti && o.suara?.nota?.ai && o.suara.nota.s !== nama));
+const pukalSenarai = (nama, ganti) => { const b = sgB(), slot = slotB(b); return (S.a.k || []).filter(o => { const s = o.suara?.[slot]; return o.jenis === 'topik' && (b === 'ms' || S.terj[b]?.[o.id + '.nota']) && (!s && !(b === 'ms' && urlOk(o.audio)) || ganti && s?.ai && s.s !== nama); }); };
 const pukalKira = () => { const n = pukalSenarai($('#pkS').value, $('#pkG').checked).length, b = $('[data-a=mulaPukal]'); $('#pkN').textContent = n ? tf('pk_n', n) : t('pk_tiada'); b.disabled = !n; };
-UBAH.pukalKira = pukalKira;
+UBAH.pukalKira = pukalKira; UBAH.pukalBahasa = e => { S.a.sb = e.value; $('#pkB').innerHTML = ''; $('#pkT').hidden = sgB() === 'ms'; pukalKira(); };
 A.suaraSemua = () => {
   if (!S.a.suara) return void buka(h`${kepDialog(t('sg_semua'))}<p class="not">${t('sg_kunci')}</p>`);
-  const kira = {}; (S.a.k || []).forEach(o => { const s = o.suara?.nota?.s; if (s) kira[s] = (kira[s] || 0) + 1; }); const lalai = Object.keys(kira).sort((a, b) => kira[b] - kira[a])[0];
-  buka(h`${kepDialog(t('sg_semua'))}<p>${t('pk_')}</p><label class="f">${t('sg_pilih')}<select id="pkS" data-a2="pukalKira">${SUARA_AI.map(x => h`<option ${x === lalai ? new Html('selected') : ''}>${x}</option>`)}</select></label><label class="cek"><input id="pkG" type="checkbox" checked data-a2="pukalKira"><span>${t('pk_ganti')}</span></label><p><b id="pkN"></b></p><div id="pkB" class="st" style="gap:10px" aria-live="polite"></div><div class="row"><button class="b" data-a="mulaPukal">${ic('sparkles')}${t('pk_mula')}</button><button class="b p" data-a="hentiPukal" hidden>${ic('pause')}${t('pk_henti')}</button></div>`, true, () => { if (pukal) pukal.henti = true; });
+  const lalai = suaraLalai();
+  buka(h`${kepDialog(t('sg_semua'))}<p>${t('pk_')}</p>${sgBahasa('pkL', 'pukalBahasa')}<p class="not" id="pkT" ${sgB() === 'ms' ? new Html('hidden') : ''}>${t('sg_penutur')}</p><label class="f">${t('sg_pilih')}<select id="pkS" data-a2="pukalKira">${SUARA_AI.map(x => h`<option ${x === lalai ? new Html('selected') : ''}>${x}</option>`)}</select></label><label class="cek"><input id="pkG" type="checkbox" checked data-a2="pukalKira"><span>${t('pk_ganti')}</span></label><p><b id="pkN"></b></p><div id="pkB" class="st" style="gap:10px" aria-live="polite"></div><div class="row"><button class="b" data-a="mulaPukal">${ic('sparkles')}${t('pk_mula')}</button><button class="b p" data-a="hentiPukal" hidden>${ic('pause')}${t('pk_henti')}</button></div>`, true, () => { if (pukal) pukal.henti = true; });
   pukalKira();
 };
 A.hentiPukal = e => { if (pukal) pukal.henti = true; e.disabled = true; };
 const PK_TUNGGU = { ms: 1000 }; // satu saat; dipendekkan dalam ujian
 A.mulaPukal = async e => {
-  if (pukal) return; const nama = $('#pkS').value, l = pukalSenarai(nama, $('#pkG').checked), k = pukal = { henti: false }, d = e.closest('dialog'), gagal = []; let siap = 0, berturut = 0, sebab = '', kunciSkrin = null;
+  if (pukal) return; const nama = $('#pkS').value, slot = slotB(sgB()), l = pukalSenarai(nama, $('#pkG').checked), k = pukal = { henti: false }, d = e.closest('dialog'), gagal = []; let siap = 0, berturut = 0, sebab = '', kunciSkrin = null;
   const H = $('[data-a=hentiPukal]', d), papar = (i, m) => { $('#pkB', d).innerHTML = h`${palang(i / l.length, 1)}<b>${i} / ${l.length}</b><p>${m}</p>`; };
-  e.hidden = true; H.hidden = false; H.disabled = false; $('#pkS', d).disabled = $('#pkG', d).disabled = true;
+  e.hidden = true; H.hidden = false; H.disabled = false; $('#pkL', d).disabled = $('#pkS', d).disabled = $('#pkG', d).disabled = true;
   try { kunciSkrin = await navigator.wakeLock?.request('screen'); } catch { }
   for (let i = 0; i < l.length && !k.henti && !sebab; i++) {
     const o = l[i], tajuk = c(o, 'tajuk');
     for (let cuba = 1; ; cuba++) {
       papar(i, tf('pk_kini', tajuk));
       try {
-        const r = await api('janaSuara', { id: o.id, suara: nama }), m = await kecilkan(r.data, r.mime); await api('simpanSuara', { id: o.id, slot: 'nota', ai: true, semak: false, suara: nama, cap: r.cap, data: m.data }); siap++; berturut = 0;
+        const r = await api('janaSuara', { id: o.id, slot, suara: nama }), m = await kecilkan(r.data, r.mime); await api('simpanSuara', { id: o.id, slot, ai: true, semak: false, suara: nama, cap: r.cap, data: m.data }); siap++; berturut = 0;
       } catch (x) {
         if (x.kod === 'KUOTA' && cuba < 3) { // had seminit: tunggu, kemudian cuba topik yang sama semula
           for (let s = Math.min(90, Math.ceil(+(/retry in ([\d.]+)s/i.exec(x.message) || [])[1] || 30) + 2); s > 0 && !k.henti; s--) { papar(i, tf('pk_tunggu', s)); await new Promise(z => setTimeout(z, PK_TUNGGU.ms)); }
@@ -2104,7 +2121,7 @@ A.mulaPukal = async e => {
   kunciSkrin?.release().catch(() => { }); pukal = null;
   try { await muat(true); const q = await api('semuaKandungan'); S.a.k = q.kandungan; } catch { }
   if (d.isConnected) {
-    H.hidden = true; e.hidden = false; $('#pkS', d).disabled = $('#pkG', d).disabled = false; pukalKira();
+    H.hidden = true; e.hidden = false; $('#pkL', d).disabled = $('#pkS', d).disabled = $('#pkG', d).disabled = false; pukalKira();
     $('#pkB', d).innerHTML = h`<p class="not"><b>${tf('pk_siap', siap, l.length)}</b> ${sebab ? h`<br>${sebab}<br>${t('pk_sambung')} ${t('pk_peranti')}` : ''}</p>${gagal.length ? h`<details><summary>${tf('pk_gagal', gagal.length)}</summary>${gagal.map(x => h`<p style="overflow-wrap:anywhere">${x}</p>`)}</details>` : ''}`;
   }
   if (laluan()[0] === 'admin') lukis(true); if (siap && !d.isConnected) toast(tf('pk_siap', siap, l.length));
@@ -2844,7 +2861,57 @@ function adegan(o, b) {
 const pentasTubuh = { solat: x => pentas ? pentas.tubuhSolat(x) : '', wuduk: x => pentas ? pentas.tubuhWuduk(x) : '' };
 
 let tayang = null;
-function tutupTayang() { hentiAmbien(); if (!tayang) return; tayang.mati = true; clearTimeout(tayang.jam); diamkan(); tayang = null; pentas?.lepas(); }
+function tutupTayang() { hentiAmbien(); if (!tayang) return; tayang.mati = true; clearTimeout(tayang.jam); clearInterval(tayang.kira); diamkan(); tayang = null; pentas?.lepas(); }
+
+/* Suara yang diluluskan pentadbir membaca tajuk, ringkasan, nota dan langkah mengikut susunan yang sama dengan adegan.
+   Satu rakaman dimainkan terus dari awal hingga akhir; adegan bertukar pada jeda antara ayat, jadi tiada kuota Gemini digunakan. */
+const beratSebut = s => String(s).replace(/\uFDFA/g, ' sallallahu alaihi wasallam').replace(/[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFE<>\[\]]/g, '').replace(/\d/g, '0000').replace(/\p{Script=Han}/gu, '0000').replace(/\p{M}/gu, '').replace(/\s+/g, ' ').trim().length + 5;
+/** Jeda dalam rakaman: [mula, tamat] dalam saat. */
+function cariJeda(d, kadar) {
+  const w = Math.round(kadar * .02), n = Math.floor(d.length / w), e = new Float32Array(n);
+  for (let i = 0; i < n; i++) { let j = 0; for (let k = i * w; k < (i + 1) * w; k += 2) j += d[k] * d[k]; e[i] = Math.sqrt(j / (w / 2)); }
+  const had = Float32Array.from(e).sort()[Math.floor(n * .9)] * .07, a = []; let m = -1;
+  for (let i = 0; i <= n; i++) { if (i < n && e[i] <= had) { if (m < 0) m = i; } else if (m >= 0) { if (i - m >= 6) a.push([m * .02, i * .02]); m = -1; } }
+  return a;
+}
+/** Masa mula setiap adegan: pilih jeda yang paling sepadan dengan panjang ayat. Jika jeda tidak mencukupi, bahagikan ikut panjang ayat. */
+function masaAdegan(berat, jeda, tempoh) {
+  const n = berat.length, awal = jeda[0]?.[0] < .05 ? jeda[0][1] : 0, akhir = jeda.length && jeda.at(-1)[1] > tempoh - .08 ? jeda.at(-1)[0] : tempoh, z = jeda.filter(x => x[0] > awal && x[1] < akhir), jum = berat.reduce((a, b) => a + b, 0), jangka = berat.map(b => b / jum * (akhir - awal));
+  let k = awal; const kira = jangka.map((x, i) => { const m = i ? k : 0; k += x; return m; });
+  if (z.length < n - 1 || n < 2) return kira;
+  let kos = z.map(() => Infinity), jejak = []; const beza = (d, i) => ((d - jangka[i]) / (jangka[i] + .6)) ** 2, ganjar = j => Math.min(.9, z[j][1] - z[j][0]) * .5;
+  for (let i = 0; i < n - 1; i++) {
+    const baru = z.map(() => Infinity), dari = z.map(() => -1);
+    for (let j = i; j < z.length; j++) for (let q = i ? i - 1 : 0; q < (i ? j : 1); q++) { const c = (i ? kos[q] : 0) + beza(z[j][0] - (i ? z[q][1] : awal), i) - ganjar(j); if (c < baru[j]) { baru[j] = c; dari[j] = q; } }
+    kos = baru; jejak.push(dari);
+  }
+  let j = 0, min = Infinity; kos.forEach((c, i) => { const x = c + beza(akhir - z[i][1], n - 1); if (x < min) { min = x; j = i; } });
+  if (min === Infinity) return kira;
+  const m = [0]; for (let i = n - 2; i >= 0; i--) { m.splice(1, 0, Math.max(z[j][0], z[j][1] - .08)); j = jejak[i][j]; }
+  return m;
+}
+const rkAn = id => { const o = cariId(id); return o?.suara?.[slotNota(o, bahasaAn(id))]; }, rakamanAn = id => !!rkAn(id)?.f;
+/** Muat rakaman dan kira masa adegan. Pulangkan null jika rakaman tidak dapat digunakan; suara peranti mengambil alih. */
+const rkIngat = new Map();
+async function sediaRakaman(o, b) {
+  const slot = slotNota(o, b), f = o.suara[slot].f; if (rkIngat.has(f)) return rkIngat.get(f);
+  const a = adegan(o, slot === 'nota' ? 'ms' : b), u = await ambilRakaman(o, slot), n = a.findIndex(x => x.j === 'arab' || x.j === 'tamat'), berat = a.slice(0, n).map(x => beratSebut(x.sebut));
+  let tempoh = 0, jeda = [];
+  try { const b = await (await fetch(u)).arrayBuffer(), X = window.OfflineAudioContext || window.webkitOfflineAudioContext, d = await new Promise((ok, no) => { const r = new X(1, 1, 24000).decodeAudioData(b, ok, no); r?.catch?.(no); }); tempoh = d.duration; jeda = cariJeda(d.getChannelData(0), d.sampleRate); }
+  catch { tempoh = await new Promise(ok => { const a = new Audio(); a.onloadedmetadata = () => ok(a.duration); a.onerror = () => ok(0); a.src = u; }); }
+  if (!(tempoh > 0 && isFinite(tempoh))) return null;
+  const r = { f, u, n, tempoh, langkah: a.findIndex(x => x.j === 'langkah'), m: masaAdegan(berat, jeda, tempoh) }; rkIngat.set(f, r); return r;
+}
+/** Mainkan sebahagian rakaman topik: tajuk dan ringkasan (n < 0), atau satu langkah. Suara peranti hanya jika tiada rakaman. */
+async function mainBahagian(o, n, peranti) {
+  if (!o?.suara?.[slotNota(o)]?.f) return peranti();
+  diamkan(); const g = sebut, gagal = () => { if (g === sebut) { hentiRakaman(); peranti(); } }; pem.src = SENYAP; pem.play().catch(() => { });
+  try {
+    const r = await sediaRakaman(o, S.lang), i = n < 0 ? 0 : r ? r.langkah + n : 0; if (g !== sebut) return; if (!r || n >= 0 && r.langkah < 0 || i >= r.n) return gagal();
+    pem.src = r.u; pem.defaultPlaybackRate = pem.playbackRate = 1; pem.onerror = gagal; const main = pem.play(); if (r.m[i]) pem.currentTime = r.m[i]; await main;
+    const akhir = r.m[i + 1] ?? Infinity, j = setInterval(() => { if (g !== sebut || pem.paused) return clearInterval(j); if (!pem.seeking && pem.currentTime >= akhir) { clearInterval(j); hentiRakaman(); } }, 50);
+  } catch { gagal(); }
+}
 
 function binaLatar(p, budaya, suci) {
   const g = p.G(), gy = p.gaya, tanah = { kartun: '#f5bd72', sejarah: '#dcb57c', anime: '#ffc2a8' }[gy], bukit = { kartun: ['#c4b2ff', '#ffc0d8', '#ffd58a'], sejarah: ['#e0b878', '#d6a866', '#edca92'], anime: ['#8f6be8', '#ff8fb0', '#6f7cf0'] }[gy];
@@ -2869,6 +2936,9 @@ function mulaTayang(id) {
   const sedia = async () => {
     const p = await dapatkanPentas(); if (!hidup()) return;
     T0.a = adegan(o, bahasaAn(id)); q('.jejak').innerHTML = h`${T0.a.map((x, i) => h`<button data-a="lompat" data-v="${i}" aria-label="${tf('t_adegan', i + 1)}"><i></i></button>`)}`;
+    /** rk: undefined = sedang dimuat, null = guna suara peranti. */
+    T0.muatRk = () => { if (!an.suara || !rakamanAn(id)) { T0.rk = null; T0.janji = null; return; } if (T0.rk?.f === rkAn(id).f) return; T0.rk = undefined; const j = T0.janji = sediaRakaman(o, bahasaAn(id)).catch(() => null).then(r => { if (T0.janji === j && T0.rk === undefined) T0.rk = r; }); };
+    T0.muatRk();
     let set = null, isiG = null, tk = null, cam0, cam1, lihat, mulaAd = 0, tempoh = 6;
     const suciAll = TOPIK_SUCI.includes(id);
     const susun = () => {
@@ -2892,33 +2962,56 @@ function mulaTayang(id) {
         const lebar = p.cam.aspect < 1.15 ? 1.32 : 1; p.cam.position.lerpVectors(cam0, cam1, s).multiplyScalar(lebar); const y0 = kurang() ? 0 : Math.sin(t * .4) * .35; p.cam.position.x += m.sx * 1.2 + y0; p.cam.position.y -= m.sy * .35; p.cam.lookAt(lihat); for (const [e, k] of set?.userData.lapis || []) e.position.x = p.cam.position.x * k;
       }
     };
-    T0.pergi = i => {
-      if (!hidup()) return; clearTimeout(T0.jam); T0.i = Math.max(0, Math.min(T0.a.length - 1, i)); const x = T0.a[T0.i], g = ++T0.giliran, b = bahasaAn(id);
-      bentang(x); nada(...({ kartun: [523, 659], sejarah: [294, 392], anime: [784, 988] }[an.gaya]));
+    T0.pergi = (i, sambung) => { // sambung: rakaman sedang berjalan terus ke adegan ini
+      if (!hidup()) return; clearTimeout(T0.jam); clearInterval(T0.kira); if (!sambung) hentiRakaman(); T0.i = Math.max(0, Math.min(T0.a.length - 1, i)); const x = T0.a[T0.i], g = ++T0.giliran, b = bahasaAn(id);
+      bentang(x); if (!sambung) nada(...({ kartun: [523, 659], sejarah: [294, 392], anime: [784, 988] }[an.gaya]));
       const tr = q('.tirai'); tr.classList.remove('lalu'); void tr.offsetWidth; tr.classList.add('lalu');
       sk.dataset.j = x.j; q('.kapsyen').innerHTML = x.j === 'arab' ? h`<p class="arab" lang="ar">${x.arab}</p>${x.rumi ? h`<p class="rumi">${x.rumi}</p>` : ''}${x.teks ? h`<p>${x.teks}</p>` : ''}` : h`${x.no ? h`<b class="no">${x.no}</b>` : ''}<p class="ut" lang="${b}">${x.teks}</p>${x.kecil ? h`<p>${x.kecil}</p>` : ''}${x.j === 'tamat' ? h`<div class="row"><button class="b g s" data-a="lompat" data-v="0">${ic('refresh-ccw')}${t('x_ulang')}</button><a class="b p s" href="#topik-${id}">${o.kuiz ? t('x_kuiz') : t('x_baca')}</a>${T0.lepas ? h`<a class="b p s" href="#animasi-${T0.lepas.id}">${t('seterusnya')}: ${c(T0.lepas, 'tajuk')}</a>` : ''}</div>` : ''}`;
       $$('.jejak button', sk).forEach((e, n) => { e.classList.toggle('dah', n <= T0.i); e.toggleAttribute('aria-current', n === T0.i); });
-      const teks = x.sebut || '', had = Math.max(3.4, teks.length * ({ zh: .26, ta: .085 }[b] || .068) + 1); tempoh = had;
+      const teks = x.sebut || '', had = Math.max(3.4, teks.length * ({ zh: .26, ta: .085 }[b] || .068) + 1); tempoh = T0.rk && T0.i < T0.rk.n ? Math.max(2, (T0.rk.m[T0.i + 1] ?? T0.rk.tempoh) - T0.rk.m[T0.i]) : had;
       if (x.j === 'tamat') { T0.main = false; butang(); catat('seen', 'an-' + id); pesta(.6); return; }
-      if (T0.main) narasi(x, b, had, () => { if (hidup() && g === T0.giliran && T0.main) T0.pergi(T0.i + 1); });
+      const terus = s => { if (hidup() && g === T0.giliran && T0.main) T0.pergi(T0.i + 1, s === true); };
+      if (T0.main) (T0.rk === null || T0.rk && T0.i >= T0.rk.n ? narasi : ikutRakaman)(x, b, had, terus, sambung);
     };
     const butang = () => { const b = q('.kawal [data-a=mainAn]'); b.innerHTML = ic(T0.main ? 'pause' : 'play'); b.setAttribute('aria-label', T0.main ? t('x_jeda') : t('u70')); sk.classList.toggle('jalan', T0.main); T0.main ? mulaAmbien() : hentiAmbien(); p?.mula(); };
-    T0.togol = () => { q('.pembuka')?.remove(); T0.main = !T0.main; if (T0.main) T0.pergi(T0.i < 0 || T0.i === T0.a.length - 1 ? 0 : T0.i); else { clearTimeout(T0.jam); T0.giliran++; diamkan(); } butang(); };
-    T0.semula = () => { if (T0.main) mulaAmbien(); T0.a = adegan(o, bahasaAn(id)); susun(); if (T0.i < 0) { T0.i = 0; bentang(T0.a[0]); T0.i = -1; p?.mula(); } else T0.pergi(T0.i); };
+    T0.togol = () => { q('.pembuka')?.remove(); T0.main = !T0.main; if (T0.main) T0.pergi(T0.i < 0 || T0.i === T0.a.length - 1 ? 0 : T0.i); else { clearTimeout(T0.jam); clearInterval(T0.kira); T0.giliran++; diamkan(); } butang(); };
+    T0.semula = () => { if (T0.main) mulaAmbien(); T0.a = adegan(o, bahasaAn(id)); T0.muatRk(); susun(); if (T0.i < 0) { T0.i = 0; bentang(T0.a[0]); T0.i = -1; p?.mula(); } else T0.pergi(T0.i); };
     if (p) { p.lepas(); susun(); bentang(T0.a[0]); p.letak(sk, kawal); }
     else sk.classList.add('tiada3');
     const s = senarai('topik', o.kumpulan); T0.lepas = s[s.indexOf(o) + 1]; butang();
   };
   sedia().catch(e => { console.warn('Studio', e); if (hidup()) sk.classList.add('tiada3'); });
 }
+/** Mainkan rakaman yang diluluskan dari masa adegan ini, dan tukar adegan apabila ayat berikutnya bermula. */
+async function ikutRakaman(x, b, had, siap, sambung) {
+  const T0 = tayang, g = T0.giliran, masih = () => tayang === T0 && g === T0.giliran && T0.main, peranti = () => { if (!masih()) return; clearInterval(T0.kira); hentiRakaman(); T0.rk = null; narasi(x, b, had, siap); };
+  if (!sambung) window.speechSynthesis?.cancel();
+  if (T0.rk === undefined) { pem.src = SENYAP; pem.play().catch(() => { }); await Promise.race([T0.janji, new Promise(z => setTimeout(z, 15000))]); if (!masih()) return; }
+  const r = T0.rk; if (!r) return peranti();
+  const i = T0.i, akhir = r.m[i + 1];
+  if (!sambung) try {
+    pem.src = r.u; pem.defaultPlaybackRate = pem.playbackRate = 1; const main = pem.play();
+    if (r.m[i]) pem.currentTime = r.m[i];
+    await main; if (!masih()) return;
+  } catch { return peranti(); }
+  pem.onerror = peranti; pem.onended = () => { if (!masih()) return; clearInterval(T0.kira); T0.jam = setTimeout(siap, 550); };
+  if (akhir !== undefined) T0.kira = setInterval(() => { if (!masih()) clearInterval(T0.kira); else if (!pem.seeking && pem.currentTime >= akhir) { clearInterval(T0.kira); siap(true); } }, 60);
+}
+/** Ayat Arab dalam adegan guna rakaman qari jika pentadbir memuat naiknya. */
+async function qariAn(T0) {
+  const o = cariId(T0.id), g = T0.giliran; if (!o?.suara?.arab?.f) return false;
+  try { const u = await ambilRakaman(o, 'arab'); if (tayang !== T0 || g !== T0.giliran || !T0.main) return true; pem.src = u; pem.defaultPlaybackRate = pem.playbackRate = 1; await new Promise((ok, no) => { pem.onended = ok; pem.onerror = no; pem.play().catch(no); }); return true; } catch { return false; }
+}
 /** Baca ayat dengan suara peranti; jika tiada suara, sari kata bergerak mengikut masa. */
-function narasi(x, b, had, siap) {
-  const T0 = tayang; let dah = false; const habis = () => { if (dah) return; dah = true; clearTimeout(T0.jam); T0.jam = setTimeout(siap, 550); };
+async function narasi(x, b, had, siap) {
+  const T0 = tayang, g0 = T0.giliran; clearTimeout(T0.jam); let qari = false;
+  if (x.j === 'arab' && an.suara) { qari = await qariAn(T0); if (tayang !== T0 || g0 !== T0.giliran || !T0.main) return; }
+  let dah = false; const habis = () => { if (dah) return; dah = true; clearTimeout(T0.jam); T0.jam = setTimeout(siap, 550); };
   const sy = window.speechSynthesis; clearTimeout(T0.jam);
   if (an.suara && sy) {
     const g = ++sebut, sv = sy.getVoices(), cr = k => (SUARA[k] || SUARA.ms).map(z => sv.find(v => v.lang.toLowerCase().startsWith(z))).find(Boolean), v = cr(b); sy.cancel();
     if (v && (x.sebut || cr('ar'))) {
-      const bah = [...(x.j === 'arab' && cr('ar') ? [[x.arab, cr('ar'), .75]] : []), [x.sebut, v, .92]].filter(z => z[0]);
+      const bah = [...(x.j === 'arab' && !qari && cr('ar') ? [[x.arab, cr('ar'), .75]] : []), [x.sebut, v, .92]].filter(z => z[0]);
       bah.forEach(([t1, v1, kd], i) => { const u = new SpeechSynthesisUtterance(t1); u.voice = v1; u.lang = v1.lang; u.rate = kd; if (i === bah.length - 1) { u.onend = () => { if (g === sebut) habis(); }; u.onerror = () => { if (g === sebut) { clearTimeout(T0.jam); T0.jam = setTimeout(habis, had * 1000); } }; } sy.speak(u); });
       T0.jam = setTimeout(habis, (had * 2.6 + (x.arab ? 25 : 4)) * 1000); return;
     }
@@ -2938,6 +3031,7 @@ LAMAN.animasi = id => {
       <div class="kawal"><button class="ib" data-a="mainAn" aria-label="${t('u70')}">${ic('play')}</button><div class="jejak"></div><button class="ib" data-a="suaraAn" aria-pressed="${an.suara}" aria-label="${t('u71')}">${ic(an.suara ? 'volume-2' : 'volume-x')}</button><button class="ib amb" data-a="ambienAn" aria-pressed="${an.ambien}" aria-label="${t('am_nama')}">${ic('waves')}</button><button class="ib" data-a="penuhAn" aria-label="${t('u72')}">${ic('maximize')}</button></div></div>
     <h1 tabindex="-1">${c(o, 'tajuk')}</h1>
     <div class="pilihan"><div><b>${t('gaya')}</b>${pil(t('gaya'), GAYA, 'gaya')}</div><div><b>${t('budaya')}</b>${pil(t('budaya'), BUDAYA, 'budaya')}</div><div><b>${t('bahasa')}</b><div class="cip" role="group" aria-label="${t('bahasa')}">${Object.entries(BAHASA).map(([k, v]) => h`<button data-a="setAn" data-v="bhs|${k}" aria-pressed="${b === k}" ${adaBahasa(id, k) ? '' : new Html('disabled')}>${v}</button>`)}</div></div></div>
+    ${rakamanAn(id) ? h`<p class="nt" id="anSuara">${ic('audio-lines')} ${t(rkAn(id).semak === false ? 'an_ai0' : rkAn(id).ai ? 'an_ai' : 'an_rkm')}</p>` : ''}
     <p class="nt">${t('notaStudio')}</p>
     ${S.u?.peranan === 'Pentadbir' ? h`<button class="b g s" data-a="skrip" data-v="${id}" style="justify-self:start">${ic('clapperboard')}${t('u74')}</button>` : ''}</div></section>
   <section class="sec"><div class="w st">${vd.length ? h`<h2>${t('videoTopik')}</h2><div class="kad">${vd.map(kadVideo)}</div>` : ''}<h2>${t(o.kumpulan)}</h2><div class="kad">${s.map(kadAn)}</div></div></section>`;
@@ -2962,7 +3056,7 @@ const NAMA_PROP = { kaabah: 'Kaabah dan jemaah bertawaf dari jauh', wuduk: 'air 
 Object.assign(A, {
   mainAn: () => tayang?.togol?.(), lompat: (e, v) => { if (!tayang?.pergi) return; $('.pembuka')?.remove(); const m = tayang.main || +v === 0; if (m && !tayang.main) { tayang.main = false; tayang.i = -1; tayang.togol(); } else tayang.pergi(+v); },
   setAn(e, v) { const [k, x] = v.split('|'); an[k] = x; simpanAn(); $$('button', e.parentNode).forEach(b => b.setAttribute('aria-pressed', b === e)); const s = $('#skrin'); s.dataset.gaya = an.gaya; s.dataset.budaya = an.budaya; tayang?.semula?.(); },
-  suaraAn(e) { an.suara = !an.suara; simpanAn(); e.innerHTML = ic(an.suara ? 'volume-2' : 'volume-x'); e.setAttribute('aria-pressed', an.suara); diamkan(); if (tayang?.main) tayang.pergi(tayang.i); },
+  suaraAn(e) { an.suara = !an.suara; simpanAn(); e.innerHTML = ic(an.suara ? 'volume-2' : 'volume-x'); e.setAttribute('aria-pressed', an.suara); diamkan(); tayang?.muatRk?.(); if (tayang?.main) tayang.pergi(tayang.i); },
   penuhAn() { const s = $('#skrin'), f = s.requestFullscreen || s.webkitRequestFullscreen; if (document.fullscreenElement) document.exitFullscreen(); else if (f) f.call(s); else toast(t('u69')); },
   tapisAn(e, v) { $$('#tapisAn button').forEach(x => x.setAttribute('aria-pressed', x === e)); $$('.kan').forEach(x => x.hidden = !!v && x.dataset.kat !== v); },
   skrip(e, v) { const o = cariId(v); buka(h`${kepDialog(t('u75'))}<p>${tf('x_sk', v)}</p><textarea id="pautan" readonly style="min-height:320px">${skripVideo(o)}</textarea><button class="b" data-a="salin">${t('x_ss')}</button>`, true); }
