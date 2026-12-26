@@ -1090,6 +1090,8 @@ const TEKS = {
   pk_tunggu: ['Had seminit Gemini dicapai. Menyambung semula dalam {0} saat.', 'Gemini rate limit reached. Resuming in {0} seconds.', '已达 Gemini 每分钟限额，{0} 秒后继续。', 'Gemini நிமிட வரம்பு எட்டப்பட்டது. {0} வினாடிகளில் தொடரும்.'],
   pk_siap: ['{0} daripada {1} topik siap.', '{0} of {1} topics done.', '已完成 {0} / {1} 个主题。', '{1} இல் {0} தலைப்புகள் முடிந்தன.'],
   pk_sambung: ['Yang sudah siap kekal disimpan. Tekan Mula jana kemudian untuk menyambung bakinya.', 'Finished topics are saved. Press Start later to continue with the rest.', '已完成的已保存。稍后按“开始生成”继续其余主题。', 'முடிந்தவை சேமிக்கப்பட்டுள்ளன. மீதியைத் தொடர பின்னர் “தொடங்கு” பொத்தானை அழுத்தவும்.'],
+  pk_hari: ['Kuota harian Gemini untuk hari ini telah habis, jadi menunggu tidak akan membantu. Sambung esok.', 'Your daily Gemini quota is used up, so waiting will not help. Continue tomorrow.', '今天的 Gemini 配额已用完，等待没有帮助。请明天继续。', 'இன்றைய Gemini ஒதுக்கீடு முடிந்துவிட்டது; காத்திருப்பதால் பயனில்லை. நாளை தொடரவும்.'],
+  pk_peranti: ['Sementara itu, butang Dengar pada topik yang belum siap tetap menggunakan suara peranti.', 'Meanwhile, Listen on unfinished topics still uses the device voice.', '在此期间，未完成主题的“收听”仍使用设备自带语音。', 'இதற்கிடையில், முடியாத தலைப்புகளில் “கேள்” சாதனக் குரலையே பயன்படுத்தும்.'],
   pk_gagal: ['{0} topik gagal', '{0} topics failed', '{0} 个主题失败', '{0} தலைப்புகள் தோல்வியடைந்தன'],
   sg_l5: ['jana suara pukal', 'bulk generated audio', '批量生成语音', 'மொத்த ஒலி உருவாக்கம்'],
   tiadaTerj: ['', 'This content is not translated yet, so it is shown in Malay.', '此内容尚未翻译，暂以马来文显示。', 'இந்த உள்ளடக்கம் இன்னும் மொழிபெயர்க்கப்படவில்லை; மலாய் மொழியில் காட்டப்படுகிறது.']
@@ -2089,10 +2091,11 @@ A.mulaPukal = async e => {
       try {
         const r = await api('janaSuara', { id: o.id, suara: nama }), m = await kecilkan(r.data, r.mime); await api('simpanSuara', { id: o.id, slot: 'nota', ai: true, semak: false, suara: nama, cap: r.cap, data: m.data }); siap++; berturut = 0;
       } catch (x) {
-        if (x.kod === 'KUOTA' && cuba < 4) { // had seminit: tunggu, kemudian cuba topik yang sama semula
+        if (x.kod === 'KUOTA' && cuba < 3) { // had seminit: tunggu, kemudian cuba topik yang sama semula
           for (let s = Math.min(90, Math.ceil(+(/retry in ([\d.]+)s/i.exec(x.message) || [])[1] || 30) + 2); s > 0 && !k.henti; s--) { papar(i, tf('pk_tunggu', s)); await new Promise(z => setTimeout(z, PK_TUNGGU.ms)); }
           if (!k.henti) continue;
-        } else if (['KUOTA', 'KUNCI', 'SESI', 'RANGKAIAN', 'TIADA_SUARA'].includes(x.kod)) sebab = x.message;
+        } else if (x.kod === 'KUOTA_HARI') sebab = t('pk_hari');
+        else if (['KUOTA', 'KUNCI', 'SESI', 'RANGKAIAN', 'TIADA_SUARA'].includes(x.kod)) sebab = x.message;
         else { gagal.push(tajuk + ': ' + x.message); if (++berturut === 3) sebab = x.message; }
       }
       break;
@@ -2102,7 +2105,7 @@ A.mulaPukal = async e => {
   try { await muat(true); const q = await api('semuaKandungan'); S.a.k = q.kandungan; } catch { }
   if (d.isConnected) {
     H.hidden = true; e.hidden = false; $('#pkS', d).disabled = $('#pkG', d).disabled = false; pukalKira();
-    $('#pkB', d).innerHTML = h`<p class="not"><b>${tf('pk_siap', siap, l.length)}</b> ${sebab ? h`<br>${sebab}<br>${t('pk_sambung')}` : ''}</p>${gagal.length ? h`<details><summary>${tf('pk_gagal', gagal.length)}</summary>${gagal.map(x => h`<p style="overflow-wrap:anywhere">${x}</p>`)}</details>` : ''}`;
+    $('#pkB', d).innerHTML = h`<p class="not"><b>${tf('pk_siap', siap, l.length)}</b> ${sebab ? h`<br>${sebab}<br>${t('pk_sambung')} ${t('pk_peranti')}` : ''}</p>${gagal.length ? h`<details><summary>${tf('pk_gagal', gagal.length)}</summary>${gagal.map(x => h`<p style="overflow-wrap:anywhere">${x}</p>`)}</details>` : ''}`;
   }
   if (laluan()[0] === 'admin') lukis(true); if (siap && !d.isConnected) toast(tf('pk_siap', siap, l.length));
 };
